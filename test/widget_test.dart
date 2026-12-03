@@ -58,6 +58,102 @@ void main() {
     expect(find.text('Wazah-EE — Efficiency'), findsOneWidget);
   });
 
+  testWidgets('dashboard tabs preserve state and handle back safely', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const WazehFactoryApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Log In'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Energy'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      1,
+    );
+    expect(find.text('Support'), findsOneWidget);
+
+    await tester.tap(find.text('Wazah-Energy'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('123-Energy'));
+    await tester.pumpAndSettle();
+    expect(find.text('123-Energy — Energy'), findsOneWidget);
+
+    await tester.tap(find.text('Jobs'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Energy'));
+    await tester.pumpAndSettle();
+    expect(find.text('123-Energy — Energy'), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      0,
+    );
+    expect(find.text('Factory Dashboard'), findsWidgets);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Factory Dashboard'), findsWidgets);
+
+    await tester.tap(find.text('Reports'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      3,
+    );
+    expect(find.text('Reports are not available yet.'), findsOneWidget);
+  });
+
+  testWidgets('secondary page back returns to the selected dashboard tab', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const WazehFactoryApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Log In'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Energy'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(Drawer),
+        matching: find.text('Master Data'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Master Data Setup'), findsOneWidget);
+    expect(find.text('Support'), findsNothing);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Wazah-Energy — Energy'), findsOneWidget);
+    expect(find.text('Support'), findsOneWidget);
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      1,
+    );
+
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(Drawer),
+        matching: find.text('Master Data'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('Wazah-Energy — Energy'), findsOneWidget);
+  });
+
   testWidgets('factory dashboard shows its KPI cards and charts', (
     WidgetTester tester,
   ) async {

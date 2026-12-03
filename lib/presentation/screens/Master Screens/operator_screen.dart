@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_theme.dart';
 import '../../../domain/models/operator_model.dart';
 import '../../widgets/operator_form_sheet.dart';
+import '../../widgets/master_app_bar.dart';
 
 class OperatorsMasterScreen extends StatefulWidget {
   const OperatorsMasterScreen({super.key});
@@ -207,61 +208,7 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.panelBackground,
-      appBar: AppBar(
-        backgroundColor: AppColors.dashboardNavy,
-        foregroundColor: AppColors.textWhite,
-        elevation: 0,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Operators',
-              style: AppTextTheme.style(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-                color: AppColors.textWhite,
-              ),
-            ),
-            Text(
-              'Master Data • Search by operator Id/ Name',
-              style: AppTextTheme.style(
-                fontSize: 11,
-                color: AppColors.textWhite70,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: Row(
-              children: [
-                Text(
-                  'Shehmeer',
-                  style: AppTextTheme.style(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.accentOrange,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                CircleAvatar(
-                  radius: 14,
-                  backgroundColor: AppColors.accentOrange,
-                  child: Text(
-                    'S',
-                    style: AppTextTheme.style(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.textWhite,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+      appBar: const MasterAppBar(title: 'Operators'),
       body: Column(
         children: [
           _buildSearchAndAddBar(),

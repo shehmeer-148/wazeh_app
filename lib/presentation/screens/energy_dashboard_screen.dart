@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_text_theme.dart';
 
-import 'equipment_efficiency_screen.dart';
-import 'factory_dashboard_screen.dart';
+import '../widgets/core_dashboard_app_bar.dart';
 import '../widgets/energy_dashboard_widgets.dart';
 import '../widgets/sub_tab_bottom_sheet_selector.dart';
-import 'Master Screens/master_controll_screen.dart';
 
 class EnergyDashboardScreen extends StatefulWidget {
-  const EnergyDashboardScreen({super.key});
+  const EnergyDashboardScreen({super.key, this.onOpenDrawer});
 
   static const routeName = '/energy';
+
+  final VoidCallback? onOpenDrawer;
 
   @override
   State<EnergyDashboardScreen> createState() => _EnergyDashboardScreenState();
@@ -168,94 +167,11 @@ class _EnergyDashboardScreenState extends State<EnergyDashboardScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.appBackground,
-      drawer: EnergyNavigationDrawer(
-        tabs: _energySubTabs,
-        activeTab: _activeSubTab,
-        onSelected: (tab) => setState(() => _activeSubTab = tab),
-        onFactoryDashboardSelected: () => Navigator.pushReplacementNamed(
-          context,
-          FactoryDashboardScreen.routeName,
-        ),
-        onEquipmentEfficiencySelected: () => Navigator.pushReplacementNamed(
-          context,
-          EquipmentEfficiencyScreen.routeName,
-        ),
-        onMasterDataSelected: () => Navigator.pushReplacementNamed(
-          context,
-          MasterDataHubScreen.routeName,
-        ),
-      ),
-      appBar: AppBar(
-        backgroundColor: AppColors.dashboardNavy,
-        foregroundColor: AppColors.textWhite,
-        elevation: 0,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              '$_activeSubTab — Energy',
-              style: AppTextTheme.style(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-                color: AppColors.textWhite,
-              ),
-            ),
-            Text(
-              'Live Energy Dashboard based on current shift',
-              style: AppTextTheme.style(
-                fontSize: 11,
-                color: AppColors.textWhite70,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.notifications_none_rounded),
-            onPressed: () {},
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: CircleAvatar(
-              radius: 14,
-              backgroundColor: AppColors.dashboardOrange,
-              child: Text(
-                'S',
-                style: AppTextTheme.style(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textWhite,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: AppColors.dashboardNavy,
-              content: Text(
-                'Connecting to WAZEH Support...',
-                style: AppTextTheme.style(
-                  color: AppColors.textWhite,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          );
-        },
-        backgroundColor: AppColors.dashboardOrange,
-        foregroundColor: AppColors.textWhite,
-        icon: const Icon(Icons.support_agent_rounded),
-        label: Text(
-          'Support',
-          style: AppTextTheme.style(
-            fontWeight: FontWeight.w600,
-            color: AppColors.textWhite,
-          ),
-        ),
+      appBar: CoreDashboardAppBar(
+        title: '$_activeSubTab Dashboard',
+        subtitle: 'Live Energy Dashboard',
+        onOpenDrawer: widget.onOpenDrawer,
+        userInitial: 'S',
       ),
       body: Column(
         children: [

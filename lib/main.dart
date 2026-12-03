@@ -5,6 +5,7 @@ import 'presentation/screens/energy_dashboard_screen.dart';
 import 'presentation/screens/equipment_efficiency_screen.dart';
 import 'presentation/screens/factory_dashboard_screen.dart';
 import 'presentation/screens/job_dashboard_screen.dart';
+import 'presentation/screens/dashboard_shell.dart';
 import 'presentation/screens/auth_screens.dart';
 import 'presentation/screens/Master Screens/factories_screen.dart';
 import 'presentation/screens/Master Screens/equipment_screen.dart';
@@ -32,10 +33,13 @@ class WazehFactoryApp extends StatelessWidget {
       routes: {
         LoginScreen.routeName: (_) => const LoginScreen(),
         SignupScreen.routeName: (_) => const SignupScreen(),
-        FactoryDashboardScreen.routeName: (_) => const FactoryDashboardScreen(),
-        EquipmentEfficiencyScreen.routeName: (_) => const EquipmentEfficiencyScreen(),
-        EnergyDashboardScreen.routeName: (_) => const EnergyDashboardScreen(),
-        JobDashboardScreen.routeName: (_) => const JobDashboardScreen(),
+        FactoryDashboardScreen.routeName: (_) => const DashboardShell(),
+        EquipmentEfficiencyScreen.routeName: (_) =>
+            const DashboardShell(initialIndex: 4),
+        EnergyDashboardScreen.routeName: (_) =>
+            const DashboardShell(initialIndex: 1),
+        JobDashboardScreen.routeName: (_) =>
+            const DashboardShell(initialIndex: 2),
         MasterDataHubScreen.routeName: (_) => const MasterDataHubScreen(),
         FactoriesMasterScreen.routeName: (_) => const FactoriesMasterScreen(),
         GroupsMasterScreen.routeName: (_) => const GroupsMasterScreen(),

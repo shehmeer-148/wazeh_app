@@ -207,7 +207,7 @@ class JobDashboardControlsCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 10),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
-      icon: Icon(icon, size: 16),
+      icon: Icon(icon, size: 16, color: AppColors.textWhite),
       label: Text(
         label,
         maxLines: 1,
@@ -215,6 +215,7 @@ class JobDashboardControlsCard extends StatelessWidget {
         style: AppTextTheme.style(
           fontSize: 12,
           fontWeight: FontWeight.w600,
+          color: AppColors.textWhite,
         ),
       ),
     );
@@ -475,184 +476,6 @@ class JobMachineCard extends StatelessWidget {
         fontSize: 11,
         fontWeight: FontWeight.w600,
         color: AppColors.textSubtle,
-      ),
-    );
-  }
-}
-
-class JobDashboardNavigationDrawer extends StatelessWidget {
-  const JobDashboardNavigationDrawer({
-    super.key,
-    required this.tabs,
-    required this.activeTab,
-    required this.onFactoryDashboardSelected,
-    required this.onEquipmentEfficiencySelected,
-    required this.onEnergySelected,
-    required this.onMasterDataSelected,
-    required this.onJobSubTabSelected,
-  });
-
-  final List<String> tabs;
-  final String activeTab;
-  final VoidCallback onFactoryDashboardSelected;
-  final VoidCallback onEquipmentEfficiencySelected;
-  final VoidCallback onEnergySelected;
-  final VoidCallback onMasterDataSelected;
-  final ValueChanged<String> onJobSubTabSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    return Drawer(
-      backgroundColor: AppColors.dashboardNavy,
-      child: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'WAZEH',
-                    style: AppTextTheme.style(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.textWhite,
-                      letterSpacing: 1.5,
-                    ),
-                  ),
-                  Text(
-                    'Clarity . Verity . Fidelity',
-                    style: AppTextTheme.style(
-                      fontSize: 11,
-                      color: AppColors.textWhite60,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const Divider(color: AppColors.textWhite12),
-            ListTile(
-              leading: const Icon(
-                Icons.dashboard_rounded,
-                color: AppColors.textWhite70,
-              ),
-              title: Text(
-                'Factory Dashboard',
-                style: AppTextTheme.style(
-                  fontSize: 13,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              onTap: onFactoryDashboardSelected,
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.speed_rounded,
-                color: AppColors.textWhite70,
-              ),
-              title: Text(
-                'Equipment Efficiency',
-                style: AppTextTheme.style(
-                  fontSize: 13,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              onTap: onEquipmentEfficiencySelected,
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.bolt_rounded,
-                color: AppColors.textWhite70,
-              ),
-              title: Text(
-                'Energy',
-                style: AppTextTheme.style(
-                  fontSize: 13,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              onTap: onEnergySelected,
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.storage_rounded,
-                color: AppColors.textWhite70,
-              ),
-              title: Text(
-                'Master Data',
-                style: AppTextTheme.style(
-                  fontSize: 13,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              onTap: onMasterDataSelected,
-            ),
-            Theme(
-              data: Theme.of(context)
-                  .copyWith(dividerColor: AppColors.transparent),
-              child: ExpansionTile(
-                initiallyExpanded: true,
-                collapsedIconColor: AppColors.textWhite,
-                iconColor: AppColors.textWhite,
-                leading: const Icon(
-                  Icons.work_outline_rounded,
-                  color: AppColors.textWhite,
-                ),
-                title: Text(
-                  'Job Dashboard',
-                  style: AppTextTheme.style(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textWhite,
-                  ),
-                ),
-                children: tabs.map((tab) {
-                  final selected = tab == activeTab;
-                  return Container(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: selected
-                          ? AppColors.textWhite
-                          : AppColors.transparent,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Material(
-                      color: AppColors.transparent,
-                      child: ListTile(
-                        dense: true,
-                        leading: Icon(
-                          Icons.work_rounded,
-                          size: 18,
-                          color: selected
-                              ? AppColors.dashboardNavy
-                              : AppColors.textWhite70,
-                        ),
-                        title: Text(
-                          tab,
-                          style: AppTextTheme.style(
-                            fontSize: 12,
-                            fontWeight: selected
-                                ? FontWeight.w700
-                                : FontWeight.w500,
-                            color: selected
-                                ? AppColors.dashboardNavy
-                                : AppColors.textWhite,
-                          ),
-                        ),
-                        onTap: () => onJobSubTabSelected(tab),
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

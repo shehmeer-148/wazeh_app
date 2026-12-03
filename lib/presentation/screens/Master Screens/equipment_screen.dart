@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_theme.dart';
 import '../../../domain/models/equipment_model.dart';
 import '../../widgets/equipment_form_sheet.dart';
+import '../../widgets/master_app_bar.dart';
 
 class EquipmentsMasterScreen extends StatefulWidget {
   const EquipmentsMasterScreen({super.key});
@@ -287,61 +288,7 @@ class _EquipmentsMasterScreenState extends State<EquipmentsMasterScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.panelBackground,
-      appBar: AppBar(
-        backgroundColor: AppColors.dashboardNavy,
-        foregroundColor: AppColors.textWhite,
-        elevation: 0,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Equipments',
-              style: AppTextTheme.style(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-                color: AppColors.textWhite,
-              ),
-            ),
-            Text(
-              'Master Data • Search by equipment name/device id',
-              style: AppTextTheme.style(
-                fontSize: 11,
-                color: AppColors.textWhite70,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: Row(
-              children: [
-                Text(
-                  'Shehmeer',
-                  style: AppTextTheme.style(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.accentOrange,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                CircleAvatar(
-                  radius: 14,
-                  backgroundColor: AppColors.accentOrange,
-                  child: Text(
-                    'S',
-                    style: AppTextTheme.style(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.textWhite,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+      appBar: const MasterAppBar(title: 'Equipments'),
       body: Column(
         children: [
           _buildSearchAndAddBar(),

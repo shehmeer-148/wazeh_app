@@ -2,17 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_theme.dart';
-import 'Master Screens/master_controll_screen.dart';
-import 'energy_dashboard_screen.dart';
-import 'equipment_efficiency_screen.dart';
-import 'job_dashboard_screen.dart';
+import '../widgets/core_dashboard_app_bar.dart';
 import '../widgets/factory_dashboard_widgets.dart';
 import '../utils/dashboard_chart_painters.dart';
 
 class FactoryDashboardScreen extends StatefulWidget {
-  const FactoryDashboardScreen({super.key});
+  const FactoryDashboardScreen({super.key, this.onOpenDrawer});
 
   static const routeName = '/dashboard';
+
+  final VoidCallback? onOpenDrawer;
 
   @override
   State<FactoryDashboardScreen> createState() => _FactoryDashboardScreenState();
@@ -22,7 +21,6 @@ class _FactoryDashboardScreenState extends State<FactoryDashboardScreen> {
   String _selectedFactory = 'All Factories';
   String _selectedPeriod = 'Last Month';
   int _selectedKpiTab = 0; // 0 = Jobs KPI, 1 = Maintenance
-  int _bottomNavIndex = 0;
 
   final List<String> _factories = [
     'All Factories',
@@ -40,35 +38,7 @@ class _FactoryDashboardScreenState extends State<FactoryDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: _buildNavigationDrawer(),
       appBar: _buildAppBar(),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: AppColors.dashboardNavy,
-              content: Text(
-                'Connecting to WAZEH Support...',
-                style: AppTextTheme.style(
-                  color: AppColors.textWhite,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          );
-        },
-        backgroundColor: AppColors.dashboardOrange,
-        foregroundColor: AppColors.textWhite,
-        icon: const Icon(Icons.support_agent_rounded),
-        label: Text(
-          'Support',
-          style: AppTextTheme.style(
-            fontWeight: FontWeight.w600,
-            color: AppColors.textWhite,
-          ),
-        ),
-      ),
-      bottomNavigationBar: _buildBottomNav(),
       body: Column(
         children: [
           _buildFilterHeader(),
@@ -78,26 +48,28 @@ class _FactoryDashboardScreenState extends State<FactoryDashboardScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const OeeSummaryCard(
-                    oee: 59.68,
-                    availability: 56.62,
-                    performance: 97.24,
-                    quality: 99.99,
+                  const RepaintBoundary(
+                    child: OeeSummaryCard(
+                      oee: 59.68,
+                      availability: 56.62,
+                      performance: 97.24,
+                      quality: 99.99,
+                    ),
                   ),
                   const SizedBox(height: 16),
-                  const DashboardKpiGrid(),
+                  const RepaintBoundary(child: DashboardKpiGrid()),
                   const SizedBox(height: 16),
-                  _buildJobsAndMaintenanceCard(),
+                  RepaintBoundary(child: _buildJobsAndMaintenanceCard()),
                   const SizedBox(height: 16),
                   _buildSectionLabel('ANALYSIS REPORTS'),
                   const SizedBox(height: 8),
-                  _buildAnalysisReportGrid(),
+                  RepaintBoundary(child: _buildAnalysisReportGrid()),
                   const SizedBox(height: 16),
-                  _buildEnergyConsumptionCard(),
+                  RepaintBoundary(child: _buildEnergyConsumptionCard()),
                   const SizedBox(height: 16),
-                  _buildAvailabilityCard(),
+                  RepaintBoundary(child: _buildAvailabilityCard()),
                   const SizedBox(height: 16),
-                  _buildProductiveTimeCard(),
+                  RepaintBoundary(child: _buildProductiveTimeCard()),
                 ],
               ),
             ),
@@ -108,59 +80,11 @@ class _FactoryDashboardScreenState extends State<FactoryDashboardScreen> {
   }
 
   PreferredSizeWidget _buildAppBar() {
-    return AppBar(
-      backgroundColor: AppColors.dashboardNavy,
-      foregroundColor: AppColors.textWhite,
-      elevation: 0,
-      titleSpacing: 0,
-      title: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF00C6FF), Color(0xFF7B2CBF)],
-              ),
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: Text(
-              'W',
-              style: AppTextTheme.style(
-                fontWeight: FontWeight.w900,
-                fontSize: 16,
-                color: AppColors.textWhite,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Factory Dashboard',
-                style: AppTextTheme.style(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              Text(
-                'Real-time overview of all factory operations',
-                style: AppTextTheme.style(
-                  fontSize: 11,
-                  color: AppColors.textWhite70,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-      actions: [
-        IconButton(
-          icon: const Icon(Icons.notifications_none_rounded),
-          onPressed: () {},
-        ),
-      ],
+    return CoreDashboardAppBar(
+      title: 'Factory Dashboard',
+      subtitle: 'Real-time overview of all factory',
+      onOpenDrawer: widget.onOpenDrawer,
+      userInitial: 'S',
     );
   }
 
@@ -455,37 +379,39 @@ class _FactoryDashboardScreenState extends State<FactoryDashboardScreen> {
     required String subtitle,
     required Widget child,
   }) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-              color: Color(0xFF0F172A),
+    return RepaintBoundary(
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: const Color(0xFFE2E8F0)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+                color: Color(0xFF0F172A),
+              ),
             ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            subtitle,
-            style: const TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFFD97706),
+            const SizedBox(height: 2),
+            Text(
+              subtitle,
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFFD97706),
+              ),
             ),
-          ),
-          const SizedBox(height: 14),
-          child,
-        ],
+            const SizedBox(height: 14),
+            child,
+          ],
+        ),
       ),
     );
   }
@@ -500,186 +426,6 @@ class _FactoryDashboardScreenState extends State<FactoryDashboardScreen> {
         color: Color(0xFF64748B),
       ),
     );
-  }
-
-  Widget _buildNavigationDrawer() {
-    final navItems = [
-      ('Factory Dashboard', Icons.dashboard_rounded, true),
-      ('Master Data', Icons.storage_rounded, false),
-      ('Equipment Efficiency', Icons.speed_rounded, false),
-      ('Energy', Icons.bolt_rounded, false),
-      ('Job Dashboard', Icons.work_outline_rounded, false),
-      ('Reports', Icons.bar_chart_rounded, false),
-      ('Power BI Reports', Icons.analytics_outlined, false),
-      ('Maintenance', Icons.build_outlined, false),
-      ('Operations', Icons.settings_suggest_outlined, false),
-      ('Quality Assurance', Icons.verified_outlined, false),
-      ('Resource Tracking', Icons.location_on_outlined, false),
-    ];
-
-    return Drawer(
-      backgroundColor: const Color(0xFF070B52),
-      child: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Padding(
-              padding: EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'WAZEH',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.5,
-                    ),
-                  ),
-                  Text(
-                    'Clarity . Verity . Fidelity',
-                    style: TextStyle(color: Colors.white60, fontSize: 11),
-                  ),
-                ],
-              ),
-            ),
-            const Divider(color: Colors.white12, height: 1),
-            Expanded(
-              child: ListView.builder(
-                itemCount: navItems.length,
-                itemBuilder: (context, index) {
-                  final item = navItems[index];
-                  return Container(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 2,
-                    ),
-                    child: Material(
-                      color: item.$3 ? Colors.white : Colors.transparent,
-                      borderRadius: BorderRadius.circular(8),
-                      child: ListTile(
-                        dense: true,
-                        leading: Icon(
-                          item.$2,
-                          color: item.$3
-                              ? const Color(0xFF070B52)
-                              : Colors.white70,
-                          size: 20,
-                        ),
-                        title: Text(
-                          item.$1,
-                          style: TextStyle(
-                            color: item.$3
-                                ? const Color(0xFF070B52)
-                                : Colors.white,
-                            fontWeight: item.$3
-                                ? FontWeight.w700
-                                : FontWeight.w500,
-                            fontSize: 13,
-                          ),
-                        ),
-                        onTap: () {
-                          Navigator.pop(context);
-                          _navigateFromDrawer(item.$1);
-                        },
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBottomNav() {
-    return NavigationBar(
-      selectedIndex: _bottomNavIndex,
-      onDestinationSelected: (idx) {
-        setState(() => _bottomNavIndex = idx);
-        switch (idx) {
-          case 1:
-            Navigator.pushReplacementNamed(
-              context,
-              EnergyDashboardScreen.routeName,
-            );
-          case 2:
-            Navigator.pushReplacementNamed(
-              context,
-              JobDashboardScreen.routeName,
-            );
-          case 3:
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Reports are not available yet.')),
-            );
-          case 4:
-            Navigator.pushReplacementNamed(
-              context,
-              EquipmentEfficiencyScreen.routeName,
-            );
-        }
-      },
-      backgroundColor: Colors.white,
-      indicatorColor: const Color(0xFF070B52).withValues(alpha: 0.12),
-      destinations: const [
-        NavigationDestination(
-          icon: Icon(Icons.dashboard_outlined),
-          selectedIcon: Icon(Icons.dashboard, color: Color(0xFF070B52)),
-          label: 'Overview',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.bolt_outlined),
-          selectedIcon: Icon(Icons.bolt, color: Color(0xFF070B52)),
-          label: 'Energy',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.work_outline),
-          selectedIcon: Icon(Icons.work, color: Color(0xFF070B52)),
-          label: 'Jobs',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.assessment_outlined),
-          selectedIcon: Icon(Icons.assessment, color: Color(0xFF070B52)),
-          label: 'Reports',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.speed_outlined),
-          selectedIcon: Icon(Icons.speed, color: Color(0xFF070B52)),
-          label: 'Equipment Efficiency',
-        ),
-      ],
-    );
-  }
-
-  void _navigateFromDrawer(String destination) {
-    switch (destination) {
-      case 'Equipment Efficiency':
-        Navigator.pushReplacementNamed(
-          context,
-          EquipmentEfficiencyScreen.routeName,
-        );
-      case 'Energy':
-        Navigator.pushReplacementNamed(
-          context,
-          EnergyDashboardScreen.routeName,
-        );
-      case 'Job Dashboard':
-        Navigator.pushReplacementNamed(context, JobDashboardScreen.routeName);
-      case 'Master Data':
-        Navigator.pushNamed(context, MasterDataHubScreen.routeName);
-      case 'Reports':
-      case 'Power BI Reports':
-      case 'Maintenance':
-      case 'Operations':
-      case 'Quality Assurance':
-      case 'Resource Tracking':
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('$destination is not available yet.')),
-        );
-    }
   }
 }
 

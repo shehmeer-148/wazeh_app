@@ -45,7 +45,7 @@ class EnergySummaryStrip extends StatelessWidget {
     ];
 
     return SizedBox(
-      height: 82,
+      height: 94,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: kpis.length,
@@ -148,12 +148,17 @@ class EnergyControlsCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),
-                  icon: const Icon(Icons.work_outline_rounded, size: 16),
+                  icon: const Icon(
+                    Icons.work_outline_rounded,
+                    size: 16,
+                    color: AppColors.textWhite,
+                  ),
                   label: Text(
                     'Job Dashboard',
                     style: AppTextTheme.style(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
+                      color: AppColors.textWhite,
                     ),
                   ),
                 ),
@@ -171,12 +176,17 @@ class EnergyControlsCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),
-                  icon: const Icon(Icons.speed_rounded, size: 16),
+                  icon: const Icon(
+                    Icons.speed_rounded,
+                    size: 16,
+                    color: AppColors.textWhite,
+                  ),
                   label: Text(
                     'OEE Dashboard',
                     style: AppTextTheme.style(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
+                      color: AppColors.textWhite,
                     ),
                   ),
                 ),
@@ -570,201 +580,6 @@ class EnergyMachineCard extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class EnergyNavigationDrawer extends StatelessWidget {
-  final List<String> tabs;
-  final String activeTab;
-  final ValueChanged<String> onSelected;
-  final VoidCallback onFactoryDashboardSelected;
-  final VoidCallback onEquipmentEfficiencySelected;
-  final VoidCallback onMasterDataSelected;
-
-  const EnergyNavigationDrawer({
-    super.key,
-    required this.tabs,
-    required this.activeTab,
-    required this.onSelected,
-    required this.onFactoryDashboardSelected,
-    required this.onEquipmentEfficiencySelected,
-    required this.onMasterDataSelected,
-  });
-
-  @override
-  Widget build(BuildContext context) => _buildNavigationDrawer(context);
-
-  Widget _buildNavigationDrawer(BuildContext context) {
-    return Drawer(
-      backgroundColor: AppColors.dashboardNavy,
-      child: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'WAZEH',
-                    style: AppTextTheme.style(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.textWhite,
-                      letterSpacing: 1.5,
-                    ),
-                  ),
-                  Text(
-                    'Clarity . Verity . Fidelity',
-                    style: AppTextTheme.style(
-                      fontSize: 11,
-                      color: AppColors.textWhite60,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const Divider(color: AppColors.textWhite12),
-            ListTile(
-              leading: const Icon(
-                Icons.dashboard_rounded,
-                color: AppColors.textWhite70,
-              ),
-              title: Text(
-                'Factory Dashboard',
-                style: AppTextTheme.style(
-                  fontSize: 13,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              onTap: onFactoryDashboardSelected,
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.speed_rounded,
-                color: AppColors.textWhite70,
-              ),
-              title: Text(
-                'Equipment Efficiency',
-                style: AppTextTheme.style(
-                  fontSize: 13,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              onTap: onEquipmentEfficiencySelected,
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.storage_rounded,
-                color: AppColors.textWhite70,
-              ),
-              title: Text(
-                'Master Data',
-                style: AppTextTheme.style(
-                  fontSize: 13,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              onTap: onMasterDataSelected,
-            ),
-            Theme(
-              data: Theme.of(context)
-                  .copyWith(dividerColor: AppColors.transparent),
-              child: ExpansionTile(
-                initiallyExpanded: true,
-                collapsedIconColor: AppColors.textWhite,
-                iconColor: AppColors.textWhite,
-                leading: const Icon(
-                  Icons.bolt_rounded,
-                  color: AppColors.textWhite,
-                ),
-                title: Text(
-                  'Energy',
-                  style: AppTextTheme.style(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textWhite,
-                  ),
-                ),
-                children: tabs.map((sub) {
-                  final selected = sub == activeTab;
-                  return Container(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: selected
-                          ? AppColors.textWhite
-                          : AppColors.transparent,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Material(
-                      color: AppColors.transparent,
-                      child: ListTile(
-                        dense: true,
-                        leading: Icon(
-                          Icons.bolt_outlined,
-                          size: 18,
-                          color: selected
-                              ? AppColors.dashboardNavy
-                              : AppColors.textWhite70,
-                        ),
-                        title: Text(
-                          sub,
-                          style: AppTextTheme.style(
-                            fontSize: 12.5,
-                            fontWeight: selected
-                                ? FontWeight.w700
-                                : FontWeight.w500,
-                            color: selected
-                                ? AppColors.dashboardNavy
-                                : AppColors.textWhite,
-                          ),
-                        ),
-                        onTap: () {
-                          onSelected(sub);
-                          Navigator.pop(context);
-                        },
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.work_outline_rounded,
-                color: AppColors.textWhite70,
-              ),
-              title: Text(
-                'Job Dashboard',
-                style: AppTextTheme.style(
-                  fontSize: 13,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              onTap: () => Navigator.pop(context),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.bar_chart_rounded,
-                color: AppColors.textWhite70,
-              ),
-              title: Text(
-                'Reports',
-                style: AppTextTheme.style(
-                  fontSize: 13,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              onTap: () => Navigator.pop(context),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

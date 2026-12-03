@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_text_theme.dart';
 import '../../../domain/models/master_module_item.dart';
 import '../../widgets/master_module_card.dart';
+import '../../widgets/master_app_bar.dart';
 import 'equipment_screen.dart';
 import 'factory_area_screen.dart';
 import 'factories_screen.dart';
@@ -162,19 +162,7 @@ class MasterDataHubScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.panelBackground,
-      appBar: AppBar(
-        backgroundColor: AppColors.dashboardNavy,
-        foregroundColor: AppColors.textWhite,
-        elevation: 0,
-        title: Text(
-          'Master Data Setup',
-          style: AppTextTheme.style(
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-            color: AppColors.textWhite,
-          ),
-        ),
-      ),
+      appBar: const MasterAppBar(title: 'Master Data Setup'),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
         children: [

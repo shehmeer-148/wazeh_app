@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_text_theme.dart';
 
+import '../../core/theme/app_text_theme.dart';
 import '../../data/datasources/equipment_efficiency_data_source.dart';
 import '../../domain/models/machine_status_model.dart';
 import '../providers/equipment_efficiency_provider.dart';
+import '../widgets/core_dashboard_app_bar.dart';
 import '../widgets/equipment_efficiency_widgets.dart';
 import '../widgets/sub_tab_bottom_sheet_selector.dart';
-import 'energy_dashboard_screen.dart';
-import 'factory_dashboard_screen.dart';
-import 'Master Screens/master_controll_screen.dart';
 
 class EquipmentEfficiencyScreen extends StatefulWidget {
-  const EquipmentEfficiencyScreen({super.key});
+  const EquipmentEfficiencyScreen({super.key, this.onOpenDrawer});
 
   static const routeName = '/equipment-efficiency';
+
+  final VoidCallback? onOpenDrawer;
 
   @override
   State<EquipmentEfficiencyScreen> createState() =>
@@ -53,65 +53,11 @@ class _EquipmentEfficiencyScreenState extends State<EquipmentEfficiencyScreen> {
         final machines = _filteredMachines;
         return Scaffold(
           backgroundColor: AppColors.appBackground,
-          drawer: _buildDrawer(),
-          appBar: AppBar(
-            backgroundColor: AppColors.dashboardNavy,
-            foregroundColor: AppColors.textWhite,
-            elevation: 0,
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${_provider.activeSubTab} — Efficiency',
-                  style: AppTextTheme.style(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textWhite,
-                  ),
-                ),
-                Text(
-                  'Current shift & running job per machine',
-                  style: AppTextTheme.style(
-                    fontSize: 11,
-                    color: AppColors.textWhite70,
-                  ),
-                ),
-              ],
-            ),
-            actions: [
-              IconButton(
-                icon: const Icon(Icons.notifications_none_rounded),
-                onPressed: () {},
-              ),
-              Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: CircleAvatar(
-                  radius: 14,
-                  backgroundColor: AppColors.dashboardOrange,
-                  child: Text(
-                    'S',
-                    style: AppTextTheme.style(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textWhite,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          floatingActionButton: FloatingActionButton.extended(
-            onPressed: () {},
-            backgroundColor: AppColors.dashboardOrange,
-            foregroundColor: AppColors.textWhite,
-            icon: const Icon(Icons.support_agent_rounded),
-            label: Text(
-              'Support',
-              style: AppTextTheme.style(
-                fontWeight: FontWeight.w600,
-                color: AppColors.textWhite,
-              ),
-            ),
+          appBar: CoreDashboardAppBar(
+            title: 'Wazeh — Equipment Efficiency',
+            subtitle: 'Current shift & running job per machine',
+            onOpenDrawer: widget.onOpenDrawer,
+            userInitial: 'S',
           ),
           body: Column(
             children: [
@@ -307,6 +253,7 @@ class _EquipmentEfficiencyScreenState extends State<EquipmentEfficiencyScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.dashboardNavy,
                   foregroundColor: AppColors.textWhite,
+                  minimumSize: const Size(0, 48),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 10,
@@ -424,150 +371,6 @@ class _EquipmentEfficiencyScreenState extends State<EquipmentEfficiencyScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildDrawer() {
-    return Drawer(
-      backgroundColor: AppColors.dashboardNavy,
-      child: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-              child: Text(
-                'WAZEH',
-                style: AppTextTheme.style(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w900,
-                  color: AppColors.textWhite,
-                  letterSpacing: 1.5,
-                ),
-              ),
-            ),
-            const Divider(color: AppColors.textWhite12),
-            ListTile(
-              leading: const Icon(
-                Icons.dashboard_rounded,
-                color: AppColors.textWhite70,
-              ),
-              title: Text(
-                'Factory Dashboard',
-                style: AppTextTheme.style(
-                  fontSize: 13,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              onTap: () => Navigator.pushReplacementNamed(
-                context,
-                FactoryDashboardScreen.routeName,
-              ),
-            ),
-            Theme(
-              data: Theme.of(context)
-                  .copyWith(dividerColor: AppColors.transparent),
-              child: ExpansionTile(
-                initiallyExpanded: true,
-                collapsedIconColor: AppColors.textWhite,
-                iconColor: AppColors.textWhite,
-                leading: const Icon(
-                  Icons.speed_rounded,
-                  color: AppColors.textWhite,
-                ),
-                title: Text(
-                  'Equipment Efficiency',
-                  style: AppTextTheme.style(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textWhite,
-                  ),
-                ),
-                children: _provider.subTabs.map((sub) {
-                  final selected = sub == _provider.activeSubTab;
-                  return Container(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: selected
-                          ? AppColors.textWhite
-                          : AppColors.transparent,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Material(
-                      color: AppColors.transparent,
-                      child: ListTile(
-                        dense: true,
-                        leading: Icon(
-                          sub.contains('Shift') || sub.contains('Trend')
-                              ? Icons.trending_up_rounded
-                              : Icons.settings_outlined,
-                          size: 18,
-                          color: selected
-                              ? AppColors.dashboardNavy
-                              : AppColors.textWhite70,
-                        ),
-                        title: Text(
-                          sub,
-                          style: AppTextTheme.style(
-                            fontSize: 12.5,
-                            fontWeight: selected
-                                ? FontWeight.w700
-                                : FontWeight.w500,
-                            color: selected
-                                ? AppColors.dashboardNavy
-                                : AppColors.textWhite,
-                          ),
-                        ),
-                        onTap: () {
-                          _provider.selectSubTab(sub);
-                          Navigator.pop(context);
-                        },
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.bolt_rounded,
-                color: AppColors.textWhite70,
-              ),
-              title: Text(
-                'Energy',
-                style: AppTextTheme.style(
-                  fontSize: 13,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              onTap: () => Navigator.pushReplacementNamed(
-                context,
-                EnergyDashboardScreen.routeName,
-              ),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.storage_rounded,
-                color: AppColors.textWhite70,
-              ),
-              title: Text(
-                'Master Data',
-                style: AppTextTheme.style(
-                  fontSize: 13,
-                  color: AppColors.textWhite,
-                ),
-              ),
-              onTap: () => Navigator.pushReplacementNamed(
-                context,
-                MasterDataHubScreen.routeName,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

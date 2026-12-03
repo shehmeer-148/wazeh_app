@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_theme.dart';
 import '../../../domain/models/factory_model.dart';
 import '../../widgets/factory_form_sheet.dart';
+import '../../widgets/master_app_bar.dart';
 
 class FactoriesMasterScreen extends StatefulWidget {
   const FactoriesMasterScreen({super.key});
@@ -206,19 +207,7 @@ class _FactoriesMasterScreenState extends State<FactoriesMasterScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.panelBackground,
-      appBar: AppBar(
-        backgroundColor: AppColors.dashboardNavy,
-        foregroundColor: AppColors.textWhite,
-        elevation: 0,
-        title: Text(
-          'Factories',
-          style: AppTextTheme.style(
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-            color: AppColors.textWhite,
-          ),
-        ),
-      ),
+      appBar: const MasterAppBar(title: 'Factories'),
       body: Column(
         children: [
           _buildSearchAndAddBar(),
@@ -393,7 +382,7 @@ class _FactoriesMasterScreenState extends State<FactoriesMasterScreen> {
                       style: AppTextTheme.style(
                         fontSize: 15.5,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.textPrimary,
+                        color: AppColors.textDark,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -403,8 +392,8 @@ class _FactoriesMasterScreenState extends State<FactoriesMasterScreen> {
                           : factory.description,
                       style: AppTextTheme.style(
                         color: factory.description.isEmpty
-                            ? AppColors.submenuCardOpen
-                            : AppColors.textPrimary,
+                            ? AppColors.textMuted
+                            : AppColors.textSlate,
                         fontSize: 12,
                         fontStyle: factory.description.isEmpty
                             ? FontStyle.italic
@@ -462,9 +451,9 @@ class _FactoriesMasterScreenState extends State<FactoriesMasterScreen> {
           Text(
             label,
             style: AppTextTheme.style(
-              fontSize: 15.5,
-              fontWeight: FontWeight.w800,
-              color: AppColors.textPrimary,
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textMuted,
             ),
           ),
           const SizedBox(height: 2),
@@ -473,9 +462,9 @@ class _FactoriesMasterScreenState extends State<FactoriesMasterScreen> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTextTheme.style(
-              fontSize: 15.5,
-              fontWeight: FontWeight.w800,
-              color: AppColors.textPrimary,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textDark,
             ),
           ),
         ],

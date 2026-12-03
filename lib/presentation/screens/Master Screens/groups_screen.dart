@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_theme.dart';
 import '../../../domain/models/group_model.dart';
 import '../../widgets/group_form_sheet.dart';
+import '../../widgets/master_app_bar.dart';
 
 class GroupsMasterScreen extends StatefulWidget {
   const GroupsMasterScreen({super.key});
@@ -194,48 +195,7 @@ class _GroupsMasterScreenState extends State<GroupsMasterScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.panelBackground,
-      appBar: AppBar(
-        backgroundColor: AppColors.dashboardNavy,
-        foregroundColor: AppColors.textWhite,
-        elevation: 0,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Groups',
-              style: AppTextTheme.style(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-                color: AppColors.textWhite,
-              ),
-            ),
-            Text(
-              'Master Data • Search by group name/factory',
-              style: AppTextTheme.style(
-                fontSize: 11,
-                color: AppColors.textWhite70,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: CircleAvatar(
-              radius: 14,
-              backgroundColor: AppColors.accentOrange,
-              child: Text(
-                'S',
-                style: AppTextTheme.style(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textWhite,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+      appBar: const MasterAppBar(title: 'Groups'),
       body: Column(
         children: [
           _buildSearchAndAddBar(),
