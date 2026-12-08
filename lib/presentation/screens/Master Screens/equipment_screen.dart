@@ -187,6 +187,7 @@ class _EquipmentsMasterScreenState extends State<EquipmentsMasterScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useRootNavigator: true,
       backgroundColor: AppColors.transparent,
       builder: (ctx) => EquipmentFormSheet(
         existingEquipment: existing,

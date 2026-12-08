@@ -35,7 +35,7 @@ class _GroupFormSheetState extends State<GroupFormSheet> {
     final g = widget.existingGroup;
     _groupNameController = TextEditingController(text: g?.groupName ?? '');
     _descriptionController = TextEditingController(text: g?.description ?? '');
-    _selectedFactory = g?.factory;
+    _selectedFactory = (widget.factories.contains(g?.factory)) ? g?.factory : null;
   }
 
   @override

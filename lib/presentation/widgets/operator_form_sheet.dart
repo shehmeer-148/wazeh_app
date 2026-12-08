@@ -46,8 +46,8 @@ class _OperatorFormSheetState extends State<OperatorFormSheet> {
     _lastNameController = TextEditingController(text: op?.lastName ?? '');
     _phoneController = TextEditingController(text: op?.phone ?? '');
     _emailController = TextEditingController(text: op?.email ?? '');
-    _selectedDepartment = op?.department;
-    _selectedFactory = op?.factory;
+    _selectedDepartment = (widget.departments.contains(op?.department)) ? op?.department : null;
+    _selectedFactory = (widget.factories.contains(op?.factory)) ? op?.factory : null;
     _selectedImageName = op?.imageName ?? '';
   }
 
@@ -97,36 +97,40 @@ class _OperatorFormSheetState extends State<OperatorFormSheet> {
     final isEditing = widget.existingOperator != null;
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
 
-    return Container(
-      margin: const EdgeInsets.only(top: 48),
-      decoration: const BoxDecoration(
-        color: AppColors.cardSurface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-            decoration: const BoxDecoration(
-              color: AppColors.primaryNavy,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-            ),
-            child: Text(
-              isEditing ? 'EDIT OPERATOR' : 'ADD OPERATOR',
-              textAlign: TextAlign.center,
-              style: AppTextTheme.style(
-                fontSize: 15,
-                fontWeight: FontWeight.w800,
-                color: AppColors.textWhite,
-                letterSpacing: 0.8,
+    return Padding(
+      padding: EdgeInsets.only(bottom: bottomInset),
+      child: Container(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.85,
+        ),
+        decoration: const BoxDecoration(
+          color: AppColors.cardSurface,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+              decoration: const BoxDecoration(
+                color: AppColors.primaryNavy,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+              ),
+              child: Text(
+                isEditing ? 'EDIT OPERATOR' : 'ADD OPERATOR',
+                textAlign: TextAlign.center,
+                style: AppTextTheme.style(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.textWhite,
+                  letterSpacing: 0.8,
+                ),
               ),
             ),
-          ),
-          Flexible(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottomInset),
+            Flexible(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(16),
               child: Form(
                 key: _formKey,
                 child: Column(
@@ -380,7 +384,8 @@ class _OperatorFormSheetState extends State<OperatorFormSheet> {
           ),
         ],
       ),
-    );
+    ),
+  );
   }
 
   Widget _buildLabeledField({required String label, required Widget child}) {

@@ -128,6 +128,7 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useRootNavigator: true,
       backgroundColor: AppColors.transparent,
       builder: (ctx) => ToolFormSheet(
         existingTool: existing,

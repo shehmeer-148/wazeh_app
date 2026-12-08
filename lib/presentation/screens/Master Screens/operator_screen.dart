@@ -106,6 +106,7 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useRootNavigator: true,
       backgroundColor: AppColors.transparent,
       builder: (ctx) => OperatorFormSheet(
         existingOperator: existing,

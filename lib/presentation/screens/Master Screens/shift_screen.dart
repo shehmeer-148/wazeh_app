@@ -78,6 +78,7 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useRootNavigator: true,
       backgroundColor: AppColors.transparent,
       builder: (ctx) => ShiftFormSheet(
         existingShift: existing,

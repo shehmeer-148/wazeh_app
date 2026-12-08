@@ -12,7 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:wazeh_app/main.dart';
 import 'package:wazeh_app/presentation/screens/auth_screens.dart';
-import 'package:wazeh_app/presentation/screens/Master Screens/master_controll_screen.dart';
+import 'package:wazeh_app/presentation/screens/Master%20Screens/master_control_screen.dart';
 import 'package:wazeh_app/presentation/widgets/sub_tab_bottom_sheet_selector.dart';
 
 void main() {

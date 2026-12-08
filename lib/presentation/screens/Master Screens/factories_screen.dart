@@ -105,6 +105,7 @@ class _FactoriesMasterScreenState extends State<FactoriesMasterScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useRootNavigator: true,
       backgroundColor: AppColors.transparent,
       builder: (ctx) => FactoryFormSheet(
         existingFactory: existing,

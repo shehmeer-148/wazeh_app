@@ -62,9 +62,9 @@ class _EquipmentFormSheetState extends State<EquipmentFormSheet> {
     _capacityController = TextEditingController(text: e?.capacityTonnage ?? '');
     _deviceIdController = TextEditingController(text: e?.deviceId ?? '');
 
-    _selectedEquipmentType = e?.equipmentType;
-    _selectedFactory = e?.factory;
-    _selectedGroup = e?.group;
+    _selectedEquipmentType = (_equipmentTypes.contains(e?.equipmentType)) ? e?.equipmentType : null;
+    _selectedFactory = (widget.factoryGroupsMap.containsKey(e?.factory)) ? e?.factory : null;
+    _selectedGroup = (_availableGroupsForSelectedFactory.contains(e?.group)) ? e?.group : null;
     _energyMeterConnected = e?.energyMeterConnected ?? false;
   }
 

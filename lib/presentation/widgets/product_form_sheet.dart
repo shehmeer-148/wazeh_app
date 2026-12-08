@@ -55,9 +55,9 @@ class _ProductFormSheetState extends State<ProductFormSheet> {
     );
     _descriptionController = TextEditingController(text: p?.description ?? '');
 
-    _selectedFactory = p?.factory;
-    _selectedUnit = p?.measurementUnit;
-    _selectedTool = p?.tool;
+    _selectedFactory = (widget.factories.contains(p?.factory)) ? p?.factory : null;
+    _selectedUnit = (_units.contains(p?.measurementUnit)) ? p?.measurementUnit : null;
+    _selectedTool = (widget.tools.contains(p?.tool)) ? p?.tool : null;
   }
 
   void _submit() {

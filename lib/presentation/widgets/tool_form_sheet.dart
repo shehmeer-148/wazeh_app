@@ -72,8 +72,8 @@ class _ToolFormSheetState extends State<ToolFormSheet> {
       text: t?.manufacturingDate ?? '',
     );
 
-    _selectedFactory = t?.factory;
-    _selectedUnit = t?.measurementUnit;
+    _selectedFactory = (widget.factories.contains(t?.factory)) ? t?.factory : null;
+    _selectedUnit = (_units.contains(t?.measurementUnit)) ? t?.measurementUnit : null;
   }
 
   Future<void> _pickDate() async {

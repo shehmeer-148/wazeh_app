@@ -50,7 +50,7 @@ class _ShiftFormSheetState extends State<ShiftFormSheet> {
     _beginTimeController = TextEditingController(text: s?.beginTime ?? '');
     _endTimeController = TextEditingController(text: s?.endTime ?? '');
     _commentsController = TextEditingController(text: s?.comments ?? '');
-    _selectedFactory = s?.factory;
+    _selectedFactory = (widget.factories.contains(s?.factory)) ? s?.factory : null;
     _selectedDays = s != null ? Set<String>.from(s.days) : <String>{};
   }
 

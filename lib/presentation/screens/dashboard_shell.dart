@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_theme.dart';
-import 'Master Screens/master_controll_screen.dart';
+import 'Master Screens/master_control_screen.dart';
 import 'energy_dashboard_screen.dart';
 import 'equipment_efficiency_screen.dart';
 import 'factory_dashboard_screen.dart';
@@ -21,13 +21,20 @@ class _DashboardShellState extends State<DashboardShell> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   late int _selectedIndex = widget.initialIndex;
   bool _isDrawerOpen = false;
+  late final Set<int> _visitedTabs = {
+    widget.initialIndex == 4 ? 3 : (widget.initialIndex == 3 ? 0 : widget.initialIndex)
+  };
 
   void _openDrawer() {
     _scaffoldKey.currentState?.openDrawer();
   }
 
   void _selectTab(int index) {
-    setState(() => _selectedIndex = index);
+    final stackIndex = index == 4 ? 3 : (index == 3 ? 0 : index);
+    setState(() {
+      _selectedIndex = index;
+      _visitedTabs.add(stackIndex);
+    });
     if (index == 3) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Reports are not available yet.')),
@@ -66,12 +73,11 @@ class _DashboardShellState extends State<DashboardShell> {
 
   @override
   Widget build(BuildContext context) {
-    final tabChildren = [
-      FactoryDashboardScreen(onOpenDrawer: _openDrawer),
-      EnergyDashboardScreen(onOpenDrawer: _openDrawer),
-      JobDashboardScreen(onOpenDrawer: _openDrawer),
-      EquipmentEfficiencyScreen(onOpenDrawer: _openDrawer),
-    ];
+    final activeStackIndex = switch (_selectedIndex) {
+      4 => 3,
+      3 => 0,
+      _ => _selectedIndex,
+    };
 
     return PopScope<void>(
       canPop: _isDrawerOpen,
@@ -84,12 +90,19 @@ class _DashboardShellState extends State<DashboardShell> {
         drawer: _buildNavigationDrawer(),
         body: IndexedStack(
           sizing: StackFit.expand,
-          index: switch (_selectedIndex) {
-            4 => 3,
-            3 => 0,
-            _ => _selectedIndex,
-          },
-          children: tabChildren,
+          index: activeStackIndex,
+          children: [
+            FactoryDashboardScreen(onOpenDrawer: _openDrawer),
+            _visitedTabs.contains(1)
+                ? EnergyDashboardScreen(onOpenDrawer: _openDrawer)
+                : const SizedBox.shrink(),
+            _visitedTabs.contains(2)
+                ? JobDashboardScreen(onOpenDrawer: _openDrawer)
+                : const SizedBox.shrink(),
+            _visitedTabs.contains(3)
+                ? EquipmentEfficiencyScreen(onOpenDrawer: _openDrawer)
+                : const SizedBox.shrink(),
+          ],
         ),
         floatingActionButton: FloatingActionButton.extended(
           onPressed: () {
@@ -176,41 +189,23 @@ class _DashboardShellState extends State<DashboardShell> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 24,
-                    ),
-                    child: Center(
-                      child: Image.asset(
-                        'images/wazeh_drawer_logo.png',
-                        height: 125,
-                        fit: BoxFit.contain,
-                        alignment: Alignment.centerLeft,
-                      ),
-                    ),
+              padding: const EdgeInsets.all(10),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 0,
+                  vertical: 5,
+                ),
+                child: Center(
+                  child: Image.asset(
+                    'images/splash_logo.png',
+                    height: 155,
+                    fit: BoxFit.contain,
+                    alignment: Alignment.centerLeft,
                   ),
-                  const Text(
-                    'WAZEH',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.5,
-                    ),
-                  ),
-                  const Text(
-                    'Clarity . Verity . Fidelity',
-                    style: TextStyle(color: Colors.white60, fontSize: 11),
-                  ),
-                ],
+                ),
               ),
             ),
-            const Divider(color: Colors.white12, height: 1),
+            const Divider(color: Colors.white12, height: 10),
             Expanded(
               child: ListView.builder(
                 itemCount: navItems.length,

@@ -37,7 +37,7 @@ class _FactoryAreaFormSheetState extends State<FactoryAreaFormSheet> {
     _networkIdController = TextEditingController(text: a?.networkId ?? '');
     _lengthController = TextEditingController(text: a?.length ?? '');
     _widthController = TextEditingController(text: a?.width ?? '');
-    _selectedFactory = a?.factory;
+    _selectedFactory = (widget.factories.contains(a?.factory)) ? a?.factory : null;
   }
 
   void _submit() {

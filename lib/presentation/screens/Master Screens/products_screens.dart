@@ -97,6 +97,7 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useRootNavigator: true,
       backgroundColor: AppColors.transparent,
       builder: (ctx) => ProductFormSheet(
         existingProduct: existing,

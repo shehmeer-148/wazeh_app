@@ -95,6 +95,7 @@ class _GroupsMasterScreenState extends State<GroupsMasterScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useRootNavigator: true,
       backgroundColor: AppColors.transparent,
       builder: (ctx) => GroupFormSheet(
         existingGroup: existing,

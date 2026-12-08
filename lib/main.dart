@@ -11,7 +11,7 @@ import 'presentation/screens/Master Screens/factories_screen.dart';
 import 'presentation/screens/Master Screens/equipment_screen.dart';
 import 'presentation/screens/Master Screens/factory_area_screen.dart';
 import 'presentation/screens/Master Screens/groups_screen.dart';
-import 'presentation/screens/Master Screens/master_controll_screen.dart';
+import 'presentation/screens/Master Screens/master_control_screen.dart';
 import 'presentation/screens/Master Screens/operator_screen.dart';
 import 'presentation/screens/Master Screens/products_screens.dart';
 import 'presentation/screens/Master Screens/shift_screen.dart';
@@ -34,12 +34,9 @@ class WazehFactoryApp extends StatelessWidget {
         LoginScreen.routeName: (_) => const LoginScreen(),
         SignupScreen.routeName: (_) => const SignupScreen(),
         FactoryDashboardScreen.routeName: (_) => const DashboardShell(),
-        EquipmentEfficiencyScreen.routeName: (_) =>
-            const DashboardShell(initialIndex: 4),
-        EnergyDashboardScreen.routeName: (_) =>
-            const DashboardShell(initialIndex: 1),
-        JobDashboardScreen.routeName: (_) =>
-            const DashboardShell(initialIndex: 2),
+        EquipmentEfficiencyScreen.routeName: (_) => const DashboardShell(initialIndex: 4),
+        EnergyDashboardScreen.routeName: (_) => const DashboardShell(initialIndex: 1),
+        JobDashboardScreen.routeName: (_) => const DashboardShell(initialIndex: 2),
         MasterDataHubScreen.routeName: (_) => const MasterDataHubScreen(),
         FactoriesMasterScreen.routeName: (_) => const FactoriesMasterScreen(),
         GroupsMasterScreen.routeName: (_) => const GroupsMasterScreen(),
@@ -47,8 +44,7 @@ class WazehFactoryApp extends StatelessWidget {
         EquipmentsMasterScreen.routeName: (_) => const EquipmentsMasterScreen(),
         ToolsMasterScreen.routeName: (_) => const ToolsMasterScreen(),
         ProductsMasterScreen.routeName: (_) => const ProductsMasterScreen(),
-        FactoryAreaMasterScreen.routeName: (_) =>
-            const FactoryAreaMasterScreen(),
+        FactoryAreaMasterScreen.routeName: (_) => const FactoryAreaMasterScreen(),
         OperatorsMasterScreen.routeName: (_) => const OperatorsMasterScreen(),
       },
       home: const LoginScreen(),

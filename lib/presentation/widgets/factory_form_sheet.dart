@@ -78,12 +78,12 @@ class _FactoryFormSheetState extends State<FactoryFormSheet> {
       text: f?.createdBy ?? widget.currentUser,
     );
 
-    _selectedCurrency = f?.currency;
-    _selectedTimeZone = f?.timeZone;
-    _selectedSortOrder = (f?.sortOrder.isNotEmpty ?? false)
-        ? f!.sortOrder
+    _selectedCurrency = _currencies.contains(f?.currency) ? f?.currency : null;
+    _selectedTimeZone = _timeZones.contains(f?.timeZone) ? f?.timeZone : null;
+    _selectedSortOrder = (f?.sortOrder.isNotEmpty ?? false) && _sortOrders.contains(f!.sortOrder)
+        ? f.sortOrder
         : null;
-    _selectedFactoryType = f?.factoryType;
+    _selectedFactoryType = _factoryTypes.contains(f?.factoryType) ? f?.factoryType : null;
   }
 
   void _recalculateOee() {

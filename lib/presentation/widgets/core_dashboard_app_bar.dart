@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_theme.dart';
 
@@ -35,23 +34,6 @@ class CoreDashboardAppBar extends StatelessWidget implements PreferredSizeWidget
             ),
       title: Row(
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF00C6FF), Color(0xFF7B2CBF)],
-              ),
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: Text(
-              'W',
-              style: AppTextTheme.style(
-                fontWeight: FontWeight.w900,
-                fontSize: 16,
-                color: AppColors.textWhite,
-              ),
-            ),
-          ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
