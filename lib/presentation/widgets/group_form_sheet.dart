@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_theme.dart';
 import '../../domain/models/group_model.dart';
+import 'master_form_sheet_actions.dart';
 
 class GroupFormSheet extends StatefulWidget {
   final GroupModel? existingGroup;
@@ -138,53 +139,9 @@ class _GroupFormSheetState extends State<GroupFormSheet> {
                       ),
                     ),
                     const SizedBox(height: 22),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        ElevatedButton(
-                          onPressed: () => Navigator.pop(context),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryNavy,
-                            foregroundColor: AppColors.textWhite,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 24,
-                              vertical: 12,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                          ),
-                          child: Text(
-                            'CANCEL',
-                            style: AppTextTheme.style(
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textWhite,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        ElevatedButton(
-                          onPressed: _submit,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryNavy,
-                            foregroundColor: AppColors.textWhite,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 28,
-                              vertical: 12,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                          ),
-                          child: Text(
-                            isEditing ? 'SAVE' : 'ADD',
-                            style: AppTextTheme.style(
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textWhite,
-                            ),
-                          ),
-                        ),
-                      ],
+                    MasterFormSheetActions(
+                      saveLabel: isEditing ? 'SAVE' : 'ADD',
+                      onSave: _submit,
                     ),
                   ],
                 ),
@@ -200,7 +157,7 @@ class _GroupFormSheetState extends State<GroupFormSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: AppTextTheme.style(fontWeight: FontWeight.w700)),
+        Text(label, style: AppTextTheme.formFieldLabel),
         const SizedBox(height: 5),
         child,
       ],
@@ -210,7 +167,7 @@ class _GroupFormSheetState extends State<GroupFormSheet> {
   InputDecoration _decoration(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: AppTextTheme.style(fontWeight: FontWeight.w700),
+      hintStyle: AppTextTheme.formFieldHint,
       filled: true,
       fillColor: AppColors.cardSurface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),

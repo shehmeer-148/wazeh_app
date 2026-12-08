@@ -101,6 +101,11 @@ class AppTextTheme {
     letterSpacing: letterSpacing,
   );
 
+  static TextStyle get formFieldLabel =>
+      style(fontWeight: FontWeight.w700, color: AppColors.textPrimary);
+
+  static TextStyle get formFieldHint => style(color: AppColors.textHint);
+
   static ThemeData get light => ThemeData(
     useMaterial3: true,
     scaffoldBackgroundColor: AppColors.appBackground,
