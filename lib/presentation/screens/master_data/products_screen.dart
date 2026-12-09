@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/helpers/app_feedback.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_theme.dart';
-import '../../../domain/models/shift_model.dart';
-import '../../widgets/shift_form_sheet.dart';
-import '../../widgets/master_app_bar.dart';
+import '../../../domain/entities/product_model.dart';
+import '../../widgets/product_form_sheet.dart';
+import '../../widgets/shared_widgets/master_app_bar.dart';
 
-class ShiftsMasterScreen extends StatefulWidget {
-  const ShiftsMasterScreen({super.key});
+class ProductsMasterScreen extends StatefulWidget {
+  const ProductsMasterScreen({super.key});
 
-  static const routeName = '/master-data/shifts';
+  static const routeName = '/master-data/products';
 
   @override
-  State<ShiftsMasterScreen> createState() => _ShiftsMasterScreenState();
+  State<ProductsMasterScreen> createState() => _ProductsMasterScreenState();
 }
 
-class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
+class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
   int _itemsPerPage = 10;
@@ -31,80 +32,99 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
     'Wazah-mobile',
   ];
 
-  final List<ShiftModel> _shifts = [
-    const ShiftModel(
+  final List<String> _tools = [
+    'chair_alpha',
+    'mouse_alpha',
+    'switch',
+    'AC_panel',
+    'mou11',
+    '1122',
+  ];
+
+  final List<ProductModel> _products = [
+    const ProductModel(
       id: '1',
-      name: 'Morning Shift',
+      productName: 'Chair_Batch_001',
+      productCode: 'PRD-CHR-001',
       factory: 'Wazah',
-      beginTime: '06:00 AM',
-      endTime: '02:00 PM',
-      days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
-      comments: 'Primary day production shift',
+      measurementUnit: 'Units',
+      tool: 'chair_alpha',
+      costedUnitTime: 18.5,
+      weightGrams: 1450,
+      noOfOperators: 2,
+      description: 'Ergonomic molded office chair batch',
     ),
-    const ShiftModel(
+    const ProductModel(
       id: '2',
-      name: 'Evening Shift',
+      productName: 'Mouse_batch_001',
+      productCode: 'PRD-MSE-001',
       factory: 'Wazah',
-      beginTime: '02:00 PM',
-      endTime: '10:00 PM',
-      days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
-      comments: 'Afternoon molding & assembly',
+      measurementUnit: 'Units',
+      tool: 'mouse_alpha',
+      costedUnitTime: 11.2,
+      weightGrams: 110,
+      noOfOperators: 1,
+      description: 'Wireless shell molding batch',
     ),
-    const ShiftModel(
+    const ProductModel(
       id: '3',
-      name: 'Night Shift',
+      productName: 'Pencilbatch2',
+      productCode: 'PRD-PNC-002',
       factory: 'Wazah_pakistan',
-      beginTime: '10:00 PM',
-      endTime: '06:00 AM',
-      days: ['Mo', 'Tu', 'We', 'Th', 'Fr'],
-      comments: 'Overnight automated batch run',
+      measurementUnit: 'Units',
+      tool: 'mou11',
+      costedUnitTime: 9.0,
+      weightGrams: 45,
+      noOfOperators: 1,
+      description: 'High-volume stationery run',
     ),
   ];
 
-  List<ShiftModel> get _filteredShifts {
-    if (_searchQuery.trim().isEmpty) return _shifts;
+  List<ProductModel> get _filteredProducts {
+    if (_searchQuery.trim().isEmpty) return _products;
     final q = _searchQuery.toLowerCase();
-    return _shifts
+    return _products
         .where(
-          (s) =>
-              s.name.toLowerCase().contains(q) ||
-              s.factory.toLowerCase().contains(q) ||
-              s.days.any((d) => d.toLowerCase().contains(q)),
+          (p) =>
+              p.productName.toLowerCase().contains(q) ||
+              p.productCode.toLowerCase().contains(q) ||
+              p.factory.toLowerCase().contains(q) ||
+              p.tool.toLowerCase().contains(q),
         )
         .toList();
   }
 
-  void _openShiftForm({ShiftModel? existing}) {
+  void _openProductForm({ProductModel? existing}) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useRootNavigator: true,
       backgroundColor: AppColors.transparent,
-      builder: (ctx) => ShiftFormSheet(
-        existingShift: existing,
+      builder: (ctx) => ProductFormSheet(
+        existingProduct: existing,
         factories: _factories,
+        tools: _tools,
         onSave: (saved) {
           setState(() {
             if (existing != null) {
-              final idx = _shifts.indexWhere((item) => item.id == existing.id);
-              if (idx != -1) _shifts[idx] = saved;
+              final idx = _products.indexWhere(
+                (item) => item.id == existing.id,
+              );
+              if (idx != -1) _products[idx] = saved;
             } else {
-              _shifts.add(saved);
+              _products.add(saved);
             }
           });
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: AppColors.dashboardNavy,
-              content: Text(
-                existing != null
-                    ? 'Updated shift "${saved.name}"'
-                    : 'Added shift "${saved.name}"',
-                style: AppTextTheme.style(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textWhite,
-                ),
-              ),
+          AppFeedback.showSnackBar(
+            context,
+            existing != null
+                ? 'Updated product "${saved.productName}"'
+                : 'Added product "${saved.productName}"',
+            backgroundColor: AppColors.dashboardNavy,
+            textStyle: AppTextTheme.style(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textWhite,
             ),
           );
         },
@@ -112,54 +132,22 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
     );
   }
 
-  void _confirmDeleteShift(ShiftModel shift) {
-    showDialog<void>(
+  void _confirmDeleteProduct(ProductModel product) {
+    AppFeedback.showConfirmationDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.cardSurface,
-        title: Text(
-          'Delete Shift',
-          style: AppTextTheme.style(
-            fontWeight: FontWeight.w800,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        content: Text(
-          'Are you sure you want to delete "${shift.name}" (${shift.factory})?',
-          style: AppTextTheme.style(
-            fontSize: 13,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(
-              'Cancel',
-              style: AppTextTheme.style(color: AppColors.textPrimary),
-            ),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.accentOrange,
-              foregroundColor: AppColors.textWhite,
-            ),
-            onPressed: () {
-              setState(() {
-                _shifts.removeWhere((item) => item.id == shift.id);
-              });
-              Navigator.pop(ctx);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  backgroundColor: AppColors.statusCritical,
-                  content: Text('Deleted "${shift.name}"'),
-                ),
-              );
-            },
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
+      title: 'Delete Product',
+      message:
+          'Are you sure you want to delete product "${product.productName}"?',
+      onConfirm: () {
+        setState(() {
+          _products.removeWhere((item) => item.id == product.id);
+        });
+        AppFeedback.showSnackBar(
+          context,
+          'Deleted "${product.productName}"',
+          backgroundColor: AppColors.statusCritical,
+        );
+      },
     );
   }
 
@@ -171,14 +159,14 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final filtered = _filteredShifts;
+    final filtered = _filteredProducts;
     final start = (_currentPage * _itemsPerPage).clamp(0, filtered.length);
     final end = (start + _itemsPerPage).clamp(0, filtered.length);
     final pageItems = filtered.sublist(start, end);
 
     return Scaffold(
       backgroundColor: AppColors.panelBackground,
-      appBar: const MasterAppBar(title: 'Shifts'),
+      appBar: const MasterAppBar(title: 'Products'),
       body: Column(
         children: [
           _buildSearchAndAddBar(),
@@ -188,12 +176,12 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
               children: [
                 const SizedBox(height: 10),
                 if (pageItems.isEmpty)
-                  _buildEmptyState('No shifts configured yet')
+                  _buildEmptyState()
                 else
                   ...pageItems.map(
-                    (shift) => Padding(
+                    (p) => Padding(
                       padding: const EdgeInsets.only(bottom: 10),
-                      child: _buildShiftCard(shift),
+                      child: _buildProductCard(p),
                     ),
                   ),
                 const SizedBox(height: 6),
@@ -269,7 +257,7 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
             child: SizedBox(
               height: 40,
               child: ElevatedButton(
-                onPressed: () => _openShiftForm(),
+                onPressed: () => _openProductForm(),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.dashboardNavy,
                   foregroundColor: AppColors.textWhite,
@@ -307,9 +295,7 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
   }
 
 
-  Widget _buildShiftCard(ShiftModel shift) {
-    const allDays = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
-
+  Widget _buildProductCard(ProductModel p) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -329,7 +315,7 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
-                  Icons.schedule_rounded,
+                  Icons.inventory_2_outlined,
                   color: AppColors.primaryNavy,
                   size: 20,
                 ),
@@ -340,27 +326,29 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      shift.name,
+                      p.productName,
                       style: AppTextTheme.style(
-                        fontSize: 11.5,
-                        color: AppColors.textPrimary,
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primaryNavy,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Factory: ${shift.factory}',
+                      'Code: ${p.productCode}',
                       style: AppTextTheme.style(
-                        fontSize: 11.5,
-                        color: AppColors.textPrimary,
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primaryNavy,
                       ),
                     ),
                   ],
                 ),
               ),
               IconButton(
-                tooltip: 'Edit Shift',
+                tooltip: 'Edit Product',
                 visualDensity: VisualDensity.compact,
-                onPressed: () => _openShiftForm(existing: shift),
+                onPressed: () => _openProductForm(existing: p),
                 icon: const Icon(
                   Icons.edit_square,
                   color: AppColors.accentOrange,
@@ -368,9 +356,9 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
                 ),
               ),
               IconButton(
-                tooltip: 'Delete Shift',
+                tooltip: 'Delete Product',
                 visualDensity: VisualDensity.compact,
-                onPressed: () => _confirmDeleteShift(shift),
+                onPressed: () => _confirmDeleteProduct(p),
                 icon: const Icon(
                   Icons.delete_outline_rounded,
                   color: AppColors.accentOrange,
@@ -382,83 +370,50 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
           const Divider(height: 18, color: AppColors.dividerSubtle),
           Row(
             children: [
-              Expanded(child: _buildMetaItem('Begin Time', shift.beginTime)),
-              Expanded(child: _buildMetaItem('End Time', shift.endTime)),
+              _buildMetaItem('Factory', p.factory),
+              _buildMetaItem('Tool', p.tool),
+              _buildMetaItem('Unit', p.measurementUnit),
             ],
           ),
           const SizedBox(height: 10),
-          Text(
-            'Active Days',
-            style: AppTextTheme.style(
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
-              color: AppColors.submenuCardOpen,
-            ),
+          Row(
+            children: [
+              _buildMetaItem('Weight', '${p.weightGrams} g'),
+              _buildMetaItem('Operators', '${p.noOfOperators}'),
+              _buildMetaItem('Cycle Time', '${p.costedUnitTime}s'),
+            ],
           ),
-          const SizedBox(height: 5),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: allDays.map((day) {
-              final active = shift.days.contains(day);
-              return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                decoration: BoxDecoration(
-                  color: active
-                      ? AppColors.statusNormal
-                      : AppColors.panelBackground,
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  day,
-                  style: AppTextTheme.style(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: active
-                        ? AppColors.textWhite
-                        : AppColors.submenuCardOpen,
-                  ),
-                ),
-              );
-            }).toList(),
-          ),
-          if (shift.comments.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Text(
-              shift.comments,
-              style: AppTextTheme.style(
-                fontSize: 11.5,
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ],
         ],
       ),
     );
   }
 
   Widget _buildMetaItem(String label, String value) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: AppTextTheme.style(
-            fontSize: 13,
-            fontWeight: FontWeight.w800,
-            color: AppColors.textPrimary,
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: AppTextTheme.style(
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+              color: AppColors.submenuCardOpen,
+            ),
           ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          value,
-          style: AppTextTheme.style(
-            fontSize: 13,
-            fontWeight: FontWeight.w800,
-            color: AppColors.textPrimary,
+          const SizedBox(height: 2),
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextTheme.style(
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+              color: AppColors.submenuCardOpen,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -488,8 +443,8 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
                 isDense: true,
                 underline: const SizedBox.shrink(),
                 style: AppTextTheme.style(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.textPrimary,
                 ),
                 items: [5, 10, 20]
@@ -511,6 +466,7 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
               Text(
                 total == 0 ? '0 of 0' : '${start + 1} - $end of $total',
                 style: AppTextTheme.style(
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: AppColors.textPrimary,
                 ),
@@ -536,7 +492,7 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
     );
   }
 
-  Widget _buildEmptyState(String msg) {
+  Widget _buildEmptyState() {
     return Container(
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
@@ -547,13 +503,13 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
       child: Column(
         children: [
           const Icon(
-            Icons.event_busy_rounded,
+            Icons.search_off_rounded,
             size: 36,
             color: AppColors.submenuCardOpen,
           ),
           const SizedBox(height: 8),
           Text(
-            msg,
+            'No matching products found',
             style: AppTextTheme.style(
               fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
@@ -565,7 +521,6 @@ class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
   }
 }
 
-
 // ============================================================================
-// ADD / EDIT SHIFT MODAL SHEET
+// ADD / EDIT PRODUCT MODAL SHEET
 // ============================================================================

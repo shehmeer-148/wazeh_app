@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_theme.dart';
 
-import '../../domain/models/job_machine_model.dart';
+import '../../domain/entities/job_machine_model.dart';
 
 class JobDashboardSummaryStrip extends StatelessWidget {
   const JobDashboardSummaryStrip({super.key});

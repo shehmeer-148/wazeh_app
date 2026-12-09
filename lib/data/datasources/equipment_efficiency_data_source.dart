@@ -1,4 +1,4 @@
-﻿import '../../domain/models/machine_status_model.dart';
+import '../../domain/entities/machine_status_model.dart';
 
 class EquipmentEfficiencyDataSource {
   List<MachineStatusModel> getMachines() => List.unmodifiable(_machines);

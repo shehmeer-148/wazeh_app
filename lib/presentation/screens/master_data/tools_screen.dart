@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/helpers/app_feedback.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_theme.dart';
-import '../../../domain/models/product_model.dart';
-import '../../widgets/product_form_sheet.dart';
-import '../../widgets/master_app_bar.dart';
+import '../../../domain/entities/tool_model.dart';
+import '../../widgets/tool_form_sheet.dart';
+import '../../widgets/shared_widgets/master_app_bar.dart';
 
-class ProductsMasterScreen extends StatefulWidget {
-  const ProductsMasterScreen({super.key});
+class ToolsMasterScreen extends StatefulWidget {
+  const ToolsMasterScreen({super.key});
 
-  static const routeName = '/master-data/products';
+  static const routeName = '/master-data/tools';
 
   @override
-  State<ProductsMasterScreen> createState() => _ProductsMasterScreenState();
+  State<ToolsMasterScreen> createState() => _ToolsMasterScreenState();
 }
 
-class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
+class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
   int _itemsPerPage = 10;
@@ -31,102 +32,127 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
     'Wazah-mobile',
   ];
 
-  final List<String> _tools = [
-    'chair_alpha',
-    'mouse_alpha',
-    'switch',
-    'AC_panel',
-    'mou11',
-    '1122',
-  ];
-
-  final List<ProductModel> _products = [
-    const ProductModel(
+  final List<ToolModel> _tools = [
+    const ToolModel(
       id: '1',
-      productName: 'Chair_Batch_001',
-      productCode: 'PRD-CHR-001',
+      toolName: 'chair_alpha',
       factory: 'Wazah',
-      measurementUnit: 'Units',
-      tool: 'chair_alpha',
+      description: 'Quality A Chair manufacturing',
+      toolWeightKg: 1.45,
+      toolCavity: 4,
+      measurementUnit: 'kg',
       costedUnitTime: 18.5,
-      weightGrams: 1450,
-      noOfOperators: 2,
-      description: 'Ergonomic molded office chair batch',
+      location: 'Bay 1 - Mold Rack A',
+      customer: 'Apex Seating',
+      runnerWeight: 0.12,
+      toolShots: 42150,
+      toolLifetimeMaxShots: 500000,
+      manufacturingDate: '2025-04-12',
     ),
-    const ProductModel(
+    const ToolModel(
       id: '2',
-      productName: 'Mouse_batch_001',
-      productCode: 'PRD-MSE-001',
+      toolName: 'mouse_alpha',
       factory: 'Wazah',
-      measurementUnit: 'Units',
-      tool: 'mouse_alpha',
+      description: 'Quality A Mouse manufacturing',
+      toolWeightKg: 0.32,
+      toolCavity: 8,
+      measurementUnit: 'kg',
       costedUnitTime: 11.2,
-      weightGrams: 110,
-      noOfOperators: 1,
-      description: 'Wireless shell molding batch',
+      location: 'Bay 2 - Mold Rack C',
+      customer: 'Kinetix Peripherals',
+      runnerWeight: 0.05,
+      toolShots: 118900,
+      toolLifetimeMaxShots: 1000000,
+      manufacturingDate: '2024-11-03',
     ),
-    const ProductModel(
+    const ToolModel(
       id: '3',
-      productName: 'Pencilbatch2',
-      productCode: 'PRD-PNC-002',
-      factory: 'Wazah_pakistan',
-      measurementUnit: 'Units',
-      tool: 'mou11',
-      costedUnitTime: 9.0,
-      weightGrams: 45,
-      noOfOperators: 1,
-      description: 'High-volume stationery run',
+      toolName: 'switch',
+      factory: 'Wazah',
+      description: '',
+      toolWeightKg: 0.18,
+      toolCavity: 16,
+      measurementUnit: 'kg',
+      costedUnitTime: 8.0,
+      toolShots: 64200,
+      toolLifetimeMaxShots: 750000,
+    ),
+    const ToolModel(
+      id: '4',
+      toolName: 'AC_panel',
+      factory: 'Wazah',
+      description: 'Ac panel',
+      toolWeightKg: 2.10,
+      toolCavity: 2,
+      measurementUnit: 'Kg',
+      costedUnitTime: 24.0,
+      toolShots: 19400,
+      toolLifetimeMaxShots: 300000,
+    ),
+    const ToolModel(
+      id: '5',
+      toolName: 'mou11',
+      factory: '123',
+      description: 'Example',
+      toolWeightKg: 0.45,
+      toolCavity: 4,
+      measurementUnit: 'parts',
+      costedUnitTime: 14.0,
+    ),
+    const ToolModel(
+      id: '6',
+      toolName: '1122',
+      factory: '123',
+      description: 'Example',
+      toolWeightKg: 1.20,
+      toolCavity: 2,
+      measurementUnit: 'Meter',
+      costedUnitTime: 16.5,
     ),
   ];
 
-  List<ProductModel> get _filteredProducts {
-    if (_searchQuery.trim().isEmpty) return _products;
+  List<ToolModel> get _filteredTools {
+    if (_searchQuery.trim().isEmpty) return _tools;
     final q = _searchQuery.toLowerCase();
-    return _products
+    return _tools
         .where(
-          (p) =>
-              p.productName.toLowerCase().contains(q) ||
-              p.productCode.toLowerCase().contains(q) ||
-              p.factory.toLowerCase().contains(q) ||
-              p.tool.toLowerCase().contains(q),
+          (t) =>
+              t.toolName.toLowerCase().contains(q) ||
+              t.factory.toLowerCase().contains(q) ||
+              t.description.toLowerCase().contains(q) ||
+              t.customer.toLowerCase().contains(q),
         )
         .toList();
   }
 
-  void _openProductForm({ProductModel? existing}) {
+  void _openToolForm({ToolModel? existing}) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useRootNavigator: true,
       backgroundColor: AppColors.transparent,
-      builder: (ctx) => ProductFormSheet(
-        existingProduct: existing,
+      builder: (ctx) => ToolFormSheet(
+        existingTool: existing,
         factories: _factories,
-        tools: _tools,
         onSave: (saved) {
           setState(() {
             if (existing != null) {
-              final idx = _products.indexWhere(
-                (item) => item.id == existing.id,
-              );
-              if (idx != -1) _products[idx] = saved;
+              final idx = _tools.indexWhere((item) => item.id == existing.id);
+              if (idx != -1) _tools[idx] = saved;
             } else {
-              _products.add(saved);
+              _tools.add(saved);
             }
           });
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: AppColors.dashboardNavy,
-              content: Text(
-                existing != null
-                    ? 'Updated product "${saved.productName}"'
-                    : 'Added product "${saved.productName}"',
-                style: AppTextTheme.style(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textWhite,
-                ),
-              ),
+          AppFeedback.showSnackBar(
+            context,
+            existing != null
+                ? 'Updated tool "${saved.toolName}"'
+                : 'Added tool "${saved.toolName}"',
+            backgroundColor: AppColors.dashboardNavy,
+            textStyle: AppTextTheme.style(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textWhite,
             ),
           );
         },
@@ -134,54 +160,21 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
     );
   }
 
-  void _confirmDeleteProduct(ProductModel product) {
-    showDialog<void>(
+  void _confirmDeleteTool(ToolModel tool) {
+    AppFeedback.showConfirmationDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.cardSurface,
-        title: Text(
-          'Delete Product',
-          style: AppTextTheme.style(
-            fontWeight: FontWeight.w800,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        content: Text(
-          'Are you sure you want to delete product "${product.productName}"?',
-          style: AppTextTheme.style(
-            fontSize: 13,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(
-              'Cancel',
-              style: AppTextTheme.style(color: AppColors.textPrimary),
-            ),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.accentOrange,
-              foregroundColor: AppColors.textWhite,
-            ),
-            onPressed: () {
-              setState(() {
-                _products.removeWhere((item) => item.id == product.id);
-              });
-              Navigator.pop(ctx);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  backgroundColor: AppColors.statusCritical,
-                  content: Text('Deleted "${product.productName}"'),
-                ),
-              );
-            },
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
+      title: 'Delete Tool',
+      message: 'Are you sure you want to delete tool "${tool.toolName}"?',
+      onConfirm: () {
+        setState(() {
+          _tools.removeWhere((item) => item.id == tool.id);
+        });
+        AppFeedback.showSnackBar(
+          context,
+          'Deleted "${tool.toolName}"',
+          backgroundColor: AppColors.statusCritical,
+        );
+      },
     );
   }
 
@@ -193,14 +186,14 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final filtered = _filteredProducts;
+    final filtered = _filteredTools;
     final start = (_currentPage * _itemsPerPage).clamp(0, filtered.length);
     final end = (start + _itemsPerPage).clamp(0, filtered.length);
     final pageItems = filtered.sublist(start, end);
 
     return Scaffold(
       backgroundColor: AppColors.panelBackground,
-      appBar: const MasterAppBar(title: 'Products'),
+      appBar: const MasterAppBar(title: 'Tools'),
       body: Column(
         children: [
           _buildSearchAndAddBar(),
@@ -213,9 +206,9 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
                   _buildEmptyState()
                 else
                   ...pageItems.map(
-                    (p) => Padding(
+                    (tool) => Padding(
                       padding: const EdgeInsets.only(bottom: 10),
-                      child: _buildProductCard(p),
+                      child: _buildToolCard(tool),
                     ),
                   ),
                 const SizedBox(height: 6),
@@ -291,7 +284,7 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
             child: SizedBox(
               height: 40,
               child: ElevatedButton(
-                onPressed: () => _openProductForm(),
+                onPressed: () => _openToolForm(),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.dashboardNavy,
                   foregroundColor: AppColors.textWhite,
@@ -328,8 +321,7 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
     );
   }
 
-
-  Widget _buildProductCard(ProductModel p) {
+  Widget _buildToolCard(ToolModel tool) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -349,7 +341,7 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
-                  Icons.inventory_2_outlined,
+                  Icons.build_outlined,
                   color: AppColors.primaryNavy,
                   size: 20,
                 ),
@@ -360,29 +352,35 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      p.productName,
+                      tool.toolName,
                       style: AppTextTheme.style(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primaryNavy,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Code: ${p.productCode}',
+                      tool.description.isEmpty
+                          ? 'No description provided'
+                          : tool.description,
                       style: AppTextTheme.style(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primaryNavy,
+                        color: tool.description.isEmpty
+                            ? AppColors.submenuCardOpen
+                            : AppColors.textPrimary,
+                        fontSize: 12,
+                        fontStyle: tool.description.isEmpty
+                            ? FontStyle.italic
+                            : FontStyle.normal,
                       ),
                     ),
                   ],
                 ),
               ),
               IconButton(
-                tooltip: 'Edit Product',
+                tooltip: 'Edit Tool',
                 visualDensity: VisualDensity.compact,
-                onPressed: () => _openProductForm(existing: p),
+                onPressed: () => _openToolForm(existing: tool),
                 icon: const Icon(
                   Icons.edit_square,
                   color: AppColors.accentOrange,
@@ -390,9 +388,9 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
                 ),
               ),
               IconButton(
-                tooltip: 'Delete Product',
+                tooltip: 'Delete Tool',
                 visualDensity: VisualDensity.compact,
-                onPressed: () => _confirmDeleteProduct(p),
+                onPressed: () => _confirmDeleteTool(tool),
                 icon: const Icon(
                   Icons.delete_outline_rounded,
                   color: AppColors.accentOrange,
@@ -404,17 +402,22 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
           const Divider(height: 18, color: AppColors.dividerSubtle),
           Row(
             children: [
-              _buildMetaItem('Factory', p.factory),
-              _buildMetaItem('Tool', p.tool),
-              _buildMetaItem('Unit', p.measurementUnit),
+              _buildMetaItem('Factory', tool.factory),
+              _buildMetaItem('Cavity', '${tool.toolCavity}'),
+              _buildMetaItem('Weight (Kg)', '${tool.toolWeightKg}'),
             ],
           ),
           const SizedBox(height: 10),
           Row(
             children: [
-              _buildMetaItem('Weight', '${p.weightGrams} g'),
-              _buildMetaItem('Operators', '${p.noOfOperators}'),
-              _buildMetaItem('Cycle Time', '${p.costedUnitTime}s'),
+              _buildMetaItem('Costed Unit Time', '${tool.costedUnitTime}s'),
+              _buildMetaItem('Unit', tool.measurementUnit),
+              _buildMetaItem(
+                'Shots',
+                tool.toolLifetimeMaxShots > 0
+                    ? '${tool.toolShots}/${tool.toolLifetimeMaxShots}'
+                    : '${tool.toolShots}',
+              ),
             ],
           ),
         ],
@@ -477,7 +480,7 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
                 isDense: true,
                 underline: const SizedBox.shrink(),
                 style: AppTextTheme.style(
-                  fontSize: 12.5,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: AppColors.textPrimary,
                 ),
@@ -500,8 +503,8 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
               Text(
                 total == 0 ? '0 of 0' : '${start + 1} - $end of $total',
                 style: AppTextTheme.style(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -543,7 +546,7 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'No matching products found',
+            'No matching tools found',
             style: AppTextTheme.style(
               fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
@@ -556,5 +559,5 @@ class _ProductsMasterScreenState extends State<ProductsMasterScreen> {
 }
 
 // ============================================================================
-// ADD / EDIT PRODUCT MODAL SHEET
+// ADD / EDIT TOOL MODAL SHEET
 // ============================================================================

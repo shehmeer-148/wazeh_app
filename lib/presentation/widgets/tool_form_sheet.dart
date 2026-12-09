@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_theme.dart';
-import '../../domain/models/tool_model.dart';
-import 'master_form_sheet_actions.dart';
+import '../../domain/entities/tool_model.dart';
+import 'shared_widgets/master_form_sheet_actions.dart';
 
 class ToolFormSheet extends StatefulWidget {
   final ToolModel? existingTool;

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_text_theme.dart';
-import '../../domain/models/master_module_item.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_theme.dart';
+import '../../../domain/entities/master_module_item.dart';
 
 class MasterModuleCard extends StatelessWidget {
   const MasterModuleCard({required this.item, required this.onTap, super.key});

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_theme.dart';
 
-import '../../domain/models/machine_status_model.dart';
+import '../../domain/entities/machine_status_model.dart';
 
 class EquipmentMachineCard extends StatelessWidget {
   final MachineStatusModel machine;

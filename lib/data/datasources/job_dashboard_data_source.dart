@@ -1,4 +1,4 @@
-﻿import '../../domain/models/job_machine_model.dart';
+import '../../domain/entities/job_machine_model.dart';
 
 class JobDashboardDataSource {
   static const subTabs = [

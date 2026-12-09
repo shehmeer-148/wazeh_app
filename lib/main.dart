@@ -6,16 +6,17 @@ import 'presentation/screens/equipment_efficiency_screen.dart';
 import 'presentation/screens/factory_dashboard_screen.dart';
 import 'presentation/screens/job_dashboard_screen.dart';
 import 'presentation/screens/dashboard_shell.dart';
-import 'presentation/screens/auth_screens.dart';
-import 'presentation/screens/Master Screens/factories_screen.dart';
-import 'presentation/screens/Master Screens/equipment_screen.dart';
-import 'presentation/screens/Master Screens/factory_area_screen.dart';
-import 'presentation/screens/Master Screens/groups_screen.dart';
-import 'presentation/screens/Master Screens/master_control_screen.dart';
-import 'presentation/screens/Master Screens/operator_screen.dart';
-import 'presentation/screens/Master Screens/products_screens.dart';
-import 'presentation/screens/Master Screens/shift_screen.dart';
-import 'presentation/screens/Master Screens/tools_screen.dart';
+import 'presentation/screens/login_screen.dart';
+import 'presentation/screens/signup_screen.dart';
+import 'presentation/screens/master_data/factories_screen.dart';
+import 'presentation/screens/master_data/equipment_screen.dart';
+import 'presentation/screens/master_data/factory_area_screen.dart';
+import 'presentation/screens/master_data/groups_screen.dart';
+import 'presentation/screens/master_data/master_control_screen.dart';
+import 'presentation/screens/master_data/operator_screen.dart';
+import 'presentation/screens/master_data/products_screen.dart';
+import 'presentation/screens/master_data/shift_screen.dart';
+import 'presentation/screens/master_data/tools_screen.dart';
 
 void main() {
   runApp(const WazehFactoryApp());

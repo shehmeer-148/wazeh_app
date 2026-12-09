@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_theme.dart';
+import '../../domain/entities/machine_energy_model.dart';
 
 class EnergySummaryStrip extends StatelessWidget {
   const EnergySummaryStrip({super.key});
@@ -617,32 +618,4 @@ class _ThresholdLegendDot extends StatelessWidget {
 String _formatEnergyNum(double val) {
   if (val == 0) return '0';
   return val.toString();
-}
-
-class MachineEnergyModel {
-  final String id;
-  final double energyConsumedKwh;
-  final String shiftStatus;
-  final bool hasData;
-  final double runtimeKwh;
-  final double runtimeCost;
-  final double downtimeKwh;
-  final double downtimeCost;
-  final double energyCostPerKwh;
-  final double runtimeKwhPerKg;
-  final double overallKwhPerKg;
-
-  MachineEnergyModel({
-    required this.id,
-    required this.energyConsumedKwh,
-    required this.shiftStatus,
-    required this.hasData,
-    required this.runtimeKwh,
-    required this.runtimeCost,
-    required this.downtimeKwh,
-    required this.downtimeCost,
-    required this.energyCostPerKwh,
-    required this.runtimeKwhPerKg,
-    required this.overallKwhPerKg,
-  });
 }

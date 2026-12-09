@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/helpers/app_feedback.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_theme.dart';
-import '../../../domain/models/group_model.dart';
+import '../../../domain/entities/group_model.dart';
 import '../../widgets/group_form_sheet.dart';
-import '../../widgets/master_app_bar.dart';
+import '../../widgets/shared_widgets/master_app_bar.dart';
 
 class GroupsMasterScreen extends StatefulWidget {
   const GroupsMasterScreen({super.key});
@@ -110,19 +111,16 @@ class _GroupsMasterScreenState extends State<GroupsMasterScreen> {
               _groups.add(saved);
             }
           });
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: AppColors.dashboardNavy,
-              content: Text(
-                existing != null
-                    ? 'Updated group "${saved.groupName}"'
-                    : 'Added group "${saved.groupName}"',
-                style: AppTextTheme.style(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textWhite,
-                ),
-              ),
+          AppFeedback.showSnackBar(
+            context,
+            existing != null
+                ? 'Updated group "${saved.groupName}"'
+                : 'Added group "${saved.groupName}"',
+            backgroundColor: AppColors.dashboardNavy,
+            textStyle: AppTextTheme.style(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textWhite,
             ),
           );
         },
@@ -131,53 +129,21 @@ class _GroupsMasterScreenState extends State<GroupsMasterScreen> {
   }
 
   void _confirmDeleteGroup(GroupModel group) {
-    showDialog<void>(
+    AppFeedback.showConfirmationDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.cardSurface,
-        title: Text(
-          'Delete Group',
-          style: AppTextTheme.style(
-            fontWeight: FontWeight.w800,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        content: Text(
+      title: 'Delete Group',
+      message:
           'Are you sure you want to delete group "${group.groupName}" from "${group.factory}"?',
-          style: AppTextTheme.style(
-            fontSize: 13,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(
-              'Cancel',
-              style: AppTextTheme.style(color: AppColors.textPrimary),
-            ),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.accentOrange,
-              foregroundColor: AppColors.textWhite,
-            ),
-            onPressed: () {
-              setState(() {
-                _groups.removeWhere((item) => item.id == group.id);
-              });
-              Navigator.pop(ctx);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  backgroundColor: AppColors.statusCritical,
-                  content: Text('Deleted group "${group.groupName}"'),
-                ),
-              );
-            },
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
+      onConfirm: () {
+        setState(() {
+          _groups.removeWhere((item) => item.id == group.id);
+        });
+        AppFeedback.showSnackBar(
+          context,
+          'Deleted group "${group.groupName}"',
+          backgroundColor: AppColors.statusCritical,
+        );
+      },
     );
   }
 

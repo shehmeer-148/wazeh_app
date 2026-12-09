@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_text_theme.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_theme.dart';
 
 /// Reusable AppBar for all Master Screens
 class MasterAppBar extends StatelessWidget implements PreferredSizeWidget {

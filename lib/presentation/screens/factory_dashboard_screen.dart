@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_theme.dart';
-import '../widgets/core_dashboard_app_bar.dart';
+import '../widgets/shared_widgets/core_dashboard_app_bar.dart';
 import '../widgets/factory_dashboard_widgets.dart';
-import '../utils/dashboard_chart_painters.dart';
+import '../widgets/dashboard_chart_painters.dart';
 
 class FactoryDashboardScreen extends StatefulWidget {
   const FactoryDashboardScreen({super.key, this.onOpenDrawer});

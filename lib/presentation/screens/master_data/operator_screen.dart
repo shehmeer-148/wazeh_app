@@ -1,26 +1,34 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/helpers/app_feedback.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_theme.dart';
-import '../../../domain/models/factory_area_model.dart';
-import '../../widgets/factory_area_form_sheet.dart';
-import '../../widgets/master_app_bar.dart';
+import '../../../domain/entities/operator_model.dart';
+import '../../widgets/operator_form_sheet.dart';
+import '../../widgets/shared_widgets/master_app_bar.dart';
 
-class FactoryAreaMasterScreen extends StatefulWidget {
-  const FactoryAreaMasterScreen({super.key});
+class OperatorsMasterScreen extends StatefulWidget {
+  const OperatorsMasterScreen({super.key});
 
-  static const routeName = '/master-data/factory-area';
+  static const routeName = '/master-data/operators';
 
   @override
-  State<FactoryAreaMasterScreen> createState() =>
-      _FactoryAreaMasterScreenState();
+  State<OperatorsMasterScreen> createState() => _OperatorsMasterScreenState();
 }
 
-class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
+class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
   int _itemsPerPage = 10;
   int _currentPage = 0;
+
+  final List<String> _departments = [
+    'Admin',
+    'Production',
+    'Maintenance',
+    'Quality Assurance',
+    'Logistics',
+  ];
 
   final List<String> _factories = [
     'Wazah',
@@ -32,69 +40,100 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
     'Wazah-mobile',
   ];
 
-  final List<FactoryAreaModel> _areas = [
-    const FactoryAreaModel(
+  final List<OperatorModel> _operators = [
+    const OperatorModel(
       id: '1',
-      factory: 'Wazah',
-      areaName: 'gulberg3',
-      networkId: 'NET-GLB-03',
-      length: '120.00',
-      width: '90.00',
+      employeeId: 'Emp_002',
+      jobTitle: 'HR',
+      firstName: 'Maria',
+      lastName: 'John',
+      department: 'Admin',
+      factory: '123',
+      phone: '+923336789123',
+      email: 'mariajohn@gmail.com',
     ),
-    const FactoryAreaModel(
+    const OperatorModel(
       id: '2',
-      factory: 'test-desc',
-      areaName: 'gulberg',
-      networkId: 'NET-GLB-01',
-      length: '',
-      width: '',
+      employeeId: 'Emp_003',
+      jobTitle: 'Line Supervisor',
+      firstName: 'Baria',
+      lastName: 'Khan',
+      department: 'Production',
+      factory: 'test',
+      phone: '+923001122334',
+      email: 'baria@gmail.com',
+    ),
+    const OperatorModel(
+      id: '3',
+      employeeId: 'Emp_001',
+      jobTitle: 'Machine Operator',
+      firstName: 'Tst',
+      lastName: 'Anseal',
+      department: 'Production',
+      factory: 'Wazah',
+      phone: '+923214455667',
+      email: 'tstanseal@gmail.com',
+    ),
+    const OperatorModel(
+      id: '4',
+      employeeId: 'Emp_019',
+      jobTitle: 'IoT Technician',
+      firstName: 'Bilal',
+      lastName: 'Ahmed',
+      department: 'Maintenance',
+      factory: 'Wazah',
+      phone: '+923019876543',
+      email: 'bilal@amsiot.com',
     ),
   ];
 
-  List<FactoryAreaModel> get _filteredAreas {
-    if (_searchQuery.trim().isEmpty) return _areas;
+  List<OperatorModel> get _filteredOperators {
+    if (_searchQuery.trim().isEmpty) return _operators;
     final q = _searchQuery.toLowerCase();
-    return _areas
+    return _operators
         .where(
-          (a) =>
-              a.areaName.toLowerCase().contains(q) ||
-              a.factory.toLowerCase().contains(q) ||
-              a.networkId.toLowerCase().contains(q),
+          (op) =>
+              op.employeeId.toLowerCase().contains(q) ||
+              op.fullName.toLowerCase().contains(q) ||
+              op.jobTitle.toLowerCase().contains(q) ||
+              op.department.toLowerCase().contains(q) ||
+              op.factory.toLowerCase().contains(q) ||
+              op.email.toLowerCase().contains(q),
         )
         .toList();
   }
 
-  void _openAreaForm({FactoryAreaModel? existing}) {
+  void _openOperatorForm({OperatorModel? existing}) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useRootNavigator: true,
       backgroundColor: AppColors.transparent,
-      builder: (ctx) => FactoryAreaFormSheet(
-        existingArea: existing,
+      builder: (ctx) => OperatorFormSheet(
+        existingOperator: existing,
+        departments: _departments,
         factories: _factories,
         onSave: (saved) {
           setState(() {
             if (existing != null) {
-              final idx = _areas.indexWhere((item) => item.id == existing.id);
-              if (idx != -1) _areas[idx] = saved;
+              final idx = _operators.indexWhere(
+                (item) => item.id == existing.id,
+              );
+              if (idx != -1) _operators[idx] = saved;
             } else {
-              _areas.add(saved);
+              _operators.add(saved);
             }
           });
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: AppColors.dashboardNavy,
-              content: Text(
-                existing != null
-                    ? 'Updated area "${saved.areaName}"'
-                    : 'Added area "${saved.areaName}"',
-                style: AppTextTheme.style(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textWhite,
-                ),
-              ),
+          AppFeedback.showSnackBar(
+            context,
+            existing != null
+                ? 'Updated operator "${saved.fullName}"'
+                : 'Added operator "${saved.fullName}"',
+            backgroundColor: AppColors.dashboardNavy,
+            textStyle: AppTextTheme.style(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textWhite,
             ),
           );
         },
@@ -102,54 +141,21 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
     );
   }
 
-  void _confirmDeleteArea(FactoryAreaModel area) {
-    showDialog<void>(
+  void _confirmDeleteOperator(OperatorModel op) {
+    AppFeedback.showConfirmationDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.cardSurface,
-        title: Text(
-          'Delete Factory Area',
-          style: AppTextTheme.style(
-            fontWeight: FontWeight.w800,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        content: Text(
-          'Delete area "${area.areaName}" from "${area.factory}"?',
-          style: AppTextTheme.style(
-            fontSize: 13,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(
-              'Cancel',
-              style: AppTextTheme.style(color: AppColors.textPrimary),
-            ),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.accentOrange,
-              foregroundColor: AppColors.textWhite,
-            ),
-            onPressed: () {
-              setState(() {
-                _areas.removeWhere((item) => item.id == area.id);
-              });
-              Navigator.pop(ctx);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  backgroundColor: AppColors.statusCritical,
-                  content: Text('Deleted "${area.areaName}"'),
-                ),
-              );
-            },
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
+      title: 'Delete Operator',
+      message: 'Remove operator "${op.fullName}" (${op.employeeId})?',
+      onConfirm: () {
+        setState(() {
+          _operators.removeWhere((item) => item.id == op.id);
+        });
+        AppFeedback.showSnackBar(
+          context,
+          'Deleted "${op.fullName}"',
+          backgroundColor: AppColors.statusCritical,
+        );
+      },
     );
   }
 
@@ -161,14 +167,14 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final filtered = _filteredAreas;
+    final filtered = _filteredOperators;
     final start = (_currentPage * _itemsPerPage).clamp(0, filtered.length);
     final end = (start + _itemsPerPage).clamp(0, filtered.length);
     final pageItems = filtered.sublist(start, end);
 
     return Scaffold(
       backgroundColor: AppColors.panelBackground,
-      appBar: const MasterAppBar(title: 'Factory Area'),
+      appBar: const MasterAppBar(title: 'Operators'),
       body: Column(
         children: [
           _buildSearchAndAddBar(),
@@ -176,15 +182,14 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 20),
               children: [
-
                 const SizedBox(height: 10),
                 if (pageItems.isEmpty)
                   _buildEmptyState()
                 else
                   ...pageItems.map(
-                    (area) => Padding(
+                    (op) => Padding(
                       padding: const EdgeInsets.only(bottom: 10),
-                      child: _buildAreaCard(area),
+                      child: _buildOperatorCard(op),
                     ),
                   ),
                 const SizedBox(height: 6),
@@ -260,7 +265,7 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
             child: SizedBox(
               height: 40,
               child: ElevatedButton(
-                onPressed: () => _openAreaForm(),
+                onPressed: () => _openOperatorForm(),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.dashboardNavy,
                   foregroundColor: AppColors.textWhite,
@@ -298,7 +303,7 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
   }
 
 
-  Widget _buildAreaCard(FactoryAreaModel area) {
+  Widget _buildOperatorCard(OperatorModel op) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -311,14 +316,11 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
         children: [
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(9),
-                decoration: BoxDecoration(
-                  color: AppColors.primaryNavy.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(8),
-                ),
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: AppColors.primaryNavy.withValues(alpha: 0.1),
                 child: const Icon(
-                  Icons.location_on_outlined,
+                  Icons.engineering_outlined,
                   color: AppColors.primaryNavy,
                   size: 20,
                 ),
@@ -328,30 +330,57 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      area.areaName,
-                      style: AppTextTheme.style(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.submenuCardOpen,
-                      ),
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            op.fullName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextTheme.style(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 7,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.panelBackground,
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          child: Text(
+                            op.employeeId,
+                            style: AppTextTheme.style(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.primaryNavy,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Factory: ${area.factory}',
+                      '${op.jobTitle} • ${op.department}',
                       style: AppTextTheme.style(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.submenuCardOpen,
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primaryNavy,
                       ),
                     ),
                   ],
                 ),
               ),
               IconButton(
-                tooltip: 'Edit Area',
+                tooltip: 'Edit Operator',
                 visualDensity: VisualDensity.compact,
-                onPressed: () => _openAreaForm(existing: area),
+                onPressed: () => _openOperatorForm(existing: op),
                 icon: const Icon(
                   Icons.edit_square,
                   color: AppColors.accentOrange,
@@ -359,9 +388,9 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
                 ),
               ),
               IconButton(
-                tooltip: 'Delete Area',
+                tooltip: 'Delete Operator',
                 visualDensity: VisualDensity.compact,
-                onPressed: () => _confirmDeleteArea(area),
+                onPressed: () => _confirmDeleteOperator(op),
                 icon: const Icon(
                   Icons.delete_outline_rounded,
                   color: AppColors.accentOrange,
@@ -373,42 +402,46 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
           const Divider(height: 18, color: AppColors.dividerSubtle),
           Row(
             children: [
-              _buildMetaItem('Network ID', area.networkId),
-              _buildMetaItem('Length', area.length.isEmpty ? '—' : area.length),
-              _buildMetaItem('Width', area.width.isEmpty ? '—' : area.width),
+              Expanded(child: _buildMetaItem('Factory', op.factory)),
+              Expanded(
+                child: _buildMetaItem(
+                  'Phone',
+                  op.phone.isEmpty ? '—' : op.phone,
+                ),
+              ),
             ],
           ),
+          const SizedBox(height: 8),
+          _buildMetaItem('Email', op.email),
         ],
       ),
     );
   }
 
   Widget _buildMetaItem(String label, String value) {
-    return Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: AppTextTheme.style(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: AppColors.submenuCardOpen,
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: AppTextTheme.style(
+            fontSize: 10,
+            fontWeight: FontWeight.w700,
+            color: AppColors.submenuCardOpen,
           ),
-          const SizedBox(height: 2),
-          Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextTheme.style(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: AppColors.submenuCardOpen,
-            ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTextTheme.style(
+            fontSize: 10,
+            fontWeight: FontWeight.w700,
+            color: AppColors.submenuCardOpen,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -439,8 +472,8 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
                 underline: const SizedBox.shrink(),
                 style: AppTextTheme.style(
                   fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.submenuCardOpen,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textPrimary,
                 ),
                 items: [5, 10, 20]
                     .map((n) => DropdownMenuItem(value: n, child: Text('$n')))
@@ -461,9 +494,9 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
               Text(
                 total == 0 ? '0 of 0' : '${start + 1} - $end of $total',
                 style: AppTextTheme.style(
-                  fontSize: 12,
+                  fontSize: 11.5,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.submenuCardOpen,
+                  color: AppColors.textPrimary,
                 ),
               ),
               IconButton(
@@ -504,7 +537,7 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'No matching factory areas found',
+            'No matching operators found',
             style: AppTextTheme.style(
               fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
@@ -517,5 +550,5 @@ class _FactoryAreaMasterScreenState extends State<FactoryAreaMasterScreen> {
 }
 
 // ============================================================================
-// ADD / EDIT FACTORY AREA MODAL SHEET
+// ADD / EDIT OPERATOR MODAL SHEET
 // ============================================================================

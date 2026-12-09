@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/helpers/app_feedback.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../domain/models/master_module_item.dart';
-import '../../widgets/master_module_card.dart';
-import '../../widgets/master_app_bar.dart';
+import '../../../domain/entities/master_module_item.dart';
+import '../../widgets/shared_widgets/master_module_card.dart';
+import '../../widgets/shared_widgets/master_app_bar.dart';
 import 'equipment_screen.dart';
 import 'factory_area_screen.dart';
 import 'factories_screen.dart';
 import 'groups_screen.dart';
 import 'operator_screen.dart';
-import 'products_screens.dart';
+import 'products_screen.dart';
 import 'shift_screen.dart';
 import 'tools_screen.dart';
 
@@ -144,11 +145,10 @@ class MasterDataHubScreen extends StatelessWidget {
       return;
     }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        backgroundColor: AppColors.statusWarning,
-        content: Text('${module.title} setup is not available yet.'),
-      ),
+    AppFeedback.showSnackBar(
+      context,
+      '${module.title} setup is not available yet.',
+      backgroundColor: AppColors.statusWarning,
     );
   }
 

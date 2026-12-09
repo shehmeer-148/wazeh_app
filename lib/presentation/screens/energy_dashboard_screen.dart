@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../domain/entities/machine_energy_model.dart';
 
-import '../widgets/core_dashboard_app_bar.dart';
+import '../widgets/shared_widgets/core_dashboard_app_bar.dart';
 import '../widgets/energy_dashboard_widgets.dart';
-import '../widgets/sub_tab_bottom_sheet_selector.dart';
+import '../widgets/shared_widgets/sub_tab_bottom_sheet_selector.dart';
 
 class EnergyDashboardScreen extends StatefulWidget {
   const EnergyDashboardScreen({super.key, this.onOpenDrawer});

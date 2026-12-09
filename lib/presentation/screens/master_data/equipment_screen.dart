@@ -1,141 +1,219 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/helpers/app_feedback.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_theme.dart';
-import '../../../domain/models/operator_model.dart';
-import '../../widgets/operator_form_sheet.dart';
-import '../../widgets/master_app_bar.dart';
+import '../../../domain/entities/equipment_model.dart';
+import '../../widgets/equipment_form_sheet.dart';
+import '../../widgets/shared_widgets/master_app_bar.dart';
 
-class OperatorsMasterScreen extends StatefulWidget {
-  const OperatorsMasterScreen({super.key});
+class EquipmentsMasterScreen extends StatefulWidget {
+  const EquipmentsMasterScreen({super.key});
 
-  static const routeName = '/master-data/operators';
+  static const routeName = '/master-data/equipments';
 
   @override
-  State<OperatorsMasterScreen> createState() => _OperatorsMasterScreenState();
+  State<EquipmentsMasterScreen> createState() => _EquipmentsMasterScreenState();
 }
 
-class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
+class _EquipmentsMasterScreenState extends State<EquipmentsMasterScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
   int _itemsPerPage = 10;
   int _currentPage = 0;
 
-  final List<String> _departments = [
-    'Admin',
-    'Production',
-    'Maintenance',
-    'Quality Assurance',
-    'Logistics',
-  ];
+  final Map<String, List<String>> _factoryGroupsMap = {
+    'Wazah': ['floor', 'Line A', 'Line B'],
+    '123': ['floor'],
+    'Wazah_pakistan': ['G1', 'G2'],
+    'test': ['CAD_G'],
+    'Wazah-mobile': ['Mobile-floor'],
+  };
 
-  final List<String> _factories = [
-    'Wazah',
-    '123',
-    'test-desc',
-    'test',
-    'Wazah_pakistan',
-    'hh',
-    'Wazah-mobile',
-  ];
-
-  final List<OperatorModel> _operators = [
-    const OperatorModel(
+  final List<EquipmentModel> _equipments = [
+    const EquipmentModel(
       id: '1',
-      employeeId: 'Emp_002',
-      jobTitle: 'HR',
-      firstName: 'Maria',
-      lastName: 'John',
-      department: 'Admin',
-      factory: '123',
-      phone: '+923336789123',
-      email: 'mariajohn@gmail.com',
+      equipmentName: 'M1',
+      equipmentType: 'Injection Molding',
+      factory: 'Wazah',
+      group: 'floor',
+      setupMinutes: 15,
+      make: 'Haitian',
+      model: 'm2089',
+      year: '2024',
+      sortOrder: '1',
+      capacityTonnage: '250T',
+      deviceId: 'WAZ-S1-6464',
+      energyMeterConnected: true,
+      runtime: '142h 30m',
     ),
-    const OperatorModel(
+    const EquipmentModel(
       id: '2',
-      employeeId: 'Emp_003',
-      jobTitle: 'Line Supervisor',
-      firstName: 'Baria',
-      lastName: 'Khan',
-      department: 'Production',
-      factory: 'test',
-      phone: '+923001122334',
-      email: 'baria@gmail.com',
+      equipmentName: 'M2',
+      equipmentType: 'Injection Molding',
+      factory: 'Wazah',
+      group: 'floor',
+      setupMinutes: 20,
+      make: 'Engel',
+      model: 'S234',
+      year: '2023',
+      sortOrder: '2',
+      capacityTonnage: '320T',
+      deviceId: 'WAZ-S1-6466',
+      energyMeterConnected: true,
+      runtime: '128h 15m',
     ),
-    const OperatorModel(
+    const EquipmentModel(
       id: '3',
-      employeeId: 'Emp_001',
-      jobTitle: 'Machine Operator',
-      firstName: 'Tst',
-      lastName: 'Anseal',
-      department: 'Production',
+      equipmentName: 'M3',
+      equipmentType: 'Extruder',
       factory: 'Wazah',
-      phone: '+923214455667',
-      email: 'tstanseal@gmail.com',
+      group: 'floor',
+      setupMinutes: 30,
+      make: 'KraussMaffei',
+      model: 'S-23444',
+      year: '2025',
+      sortOrder: '31',
+      capacityTonnage: '400T',
+      deviceId: 'WAZ-S1-8907',
+      energyMeterConnected: true,
+      runtime: '96h 10m',
     ),
-    const OperatorModel(
+    const EquipmentModel(
       id: '4',
-      employeeId: 'Emp_019',
-      jobTitle: 'IoT Technician',
-      firstName: 'Bilal',
-      lastName: 'Ahmed',
-      department: 'Maintenance',
+      equipmentName: 'M4',
+      equipmentType: 'CNC Machine',
       factory: 'Wazah',
-      phone: '+923019876543',
-      email: 'bilal@amsiot.com',
+      group: 'floor',
+      setupMinutes: 10,
+      make: 'Haas',
+      model: 'm-3456',
+      year: '2024',
+      sortOrder: '5',
+      capacityTonnage: '180T',
+      deviceId: 'WAZ-S1-8906',
+      energyMeterConnected: true,
+      runtime: '110h 45m',
+    ),
+    const EquipmentModel(
+      id: '5',
+      equipmentName: 'M9',
+      equipmentType: 'Blow Molding',
+      factory: 'Wazah',
+      group: 'floor',
+      setupMinutes: 25,
+      model: '',
+      sortOrder: '',
+      deviceId: 'WAZ-S1-8901',
+      energyMeterConnected: false,
+      runtime: '0h 0m',
+    ),
+    const EquipmentModel(
+      id: '6',
+      equipmentName: 'M10',
+      equipmentType: 'Injection Molding',
+      factory: 'Wazah',
+      group: 'floor',
+      setupMinutes: 15,
+      model: 'M67828',
+      sortOrder: '27',
+      deviceId: 'WAZ-S1-7291',
+      energyMeterConnected: true,
+      runtime: '84h 20m',
+    ),
+    const EquipmentModel(
+      id: '7',
+      equipmentName: 'M11',
+      equipmentType: 'Packaging Line',
+      factory: 'Wazah',
+      group: 'floor',
+      setupMinutes: 12,
+      model: '',
+      sortOrder: '33',
+      deviceId: 'WAZ-S1-9120',
+      energyMeterConnected: false,
+      runtime: '64h 05m',
+    ),
+    const EquipmentModel(
+      id: '8',
+      equipmentName: 'd1',
+      equipmentType: 'Injection Molding',
+      factory: 'Wazah',
+      group: 'floor',
+      setupMinutes: 15,
+      deviceId: 'WAZ-S1-2781',
+      energyMeterConnected: true,
+      runtime: '52h 10m',
+    ),
+    const EquipmentModel(
+      id: '9',
+      equipmentName: '544',
+      equipmentType: 'Assembly Station',
+      factory: 'Wazah',
+      group: 'floor',
+      setupMinutes: 10,
+      deviceId: 'WAZ-S1-7661',
+      energyMeterConnected: false,
+      runtime: '18h 40m',
+    ),
+    const EquipmentModel(
+      id: '10',
+      equipmentName: 'yyy',
+      equipmentType: 'Testing Rig',
+      factory: 'Wazah',
+      group: 'floor',
+      setupMinutes: 5,
+      deviceId: 'WAZ-S1-7777',
+      energyMeterConnected: false,
+      runtime: '12h 00m',
     ),
   ];
 
-  List<OperatorModel> get _filteredOperators {
-    if (_searchQuery.trim().isEmpty) return _operators;
+  List<EquipmentModel> get _filteredEquipments {
+    if (_searchQuery.trim().isEmpty) return _equipments;
     final q = _searchQuery.toLowerCase();
-    return _operators
+    return _equipments
         .where(
-          (op) =>
-              op.employeeId.toLowerCase().contains(q) ||
-              op.fullName.toLowerCase().contains(q) ||
-              op.jobTitle.toLowerCase().contains(q) ||
-              op.department.toLowerCase().contains(q) ||
-              op.factory.toLowerCase().contains(q) ||
-              op.email.toLowerCase().contains(q),
+          (e) =>
+              e.equipmentName.toLowerCase().contains(q) ||
+              e.deviceId.toLowerCase().contains(q) ||
+              e.factory.toLowerCase().contains(q) ||
+              e.group.toLowerCase().contains(q) ||
+              e.model.toLowerCase().contains(q),
         )
         .toList();
   }
 
-  void _openOperatorForm({OperatorModel? existing}) {
+  void _openEquipmentForm({EquipmentModel? existing}) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useRootNavigator: true,
       backgroundColor: AppColors.transparent,
-      builder: (ctx) => OperatorFormSheet(
-        existingOperator: existing,
-        departments: _departments,
-        factories: _factories,
+      builder: (ctx) => EquipmentFormSheet(
+        existingEquipment: existing,
+        factoryGroupsMap: _factoryGroupsMap,
         onSave: (saved) {
           setState(() {
             if (existing != null) {
-              final idx = _operators.indexWhere(
+              final idx = _equipments.indexWhere(
                 (item) => item.id == existing.id,
               );
-              if (idx != -1) _operators[idx] = saved;
+              if (idx != -1) _equipments[idx] = saved;
             } else {
-              _operators.add(saved);
+              _equipments.add(saved);
             }
           });
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: AppColors.dashboardNavy,
-              content: Text(
-                existing != null
-                    ? 'Updated operator "${saved.fullName}"'
-                    : 'Added operator "${saved.fullName}"',
-                style: AppTextTheme.style(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textWhite,
-                ),
-              ),
+          AppFeedback.showSnackBar(
+            context,
+            existing != null
+                ? 'Updated equipment "${saved.equipmentName}"'
+                : 'Added equipment "${saved.equipmentName}"',
+            backgroundColor: AppColors.dashboardNavy,
+            textStyle: AppTextTheme.style(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textWhite,
             ),
           );
         },
@@ -143,54 +221,22 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
     );
   }
 
-  void _confirmDeleteOperator(OperatorModel op) {
-    showDialog<void>(
+  void _confirmDeleteEquipment(EquipmentModel eq) {
+    AppFeedback.showConfirmationDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.cardSurface,
-        title: Text(
-          'Delete Operator',
-          style: AppTextTheme.style(
-            fontWeight: FontWeight.w800,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        content: Text(
-          'Remove operator "${op.fullName}" (${op.employeeId})?',
-          style: AppTextTheme.style(
-            fontSize: 13,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(
-              'Cancel',
-              style: AppTextTheme.style(color: AppColors.textPrimary),
-            ),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.accentOrange,
-              foregroundColor: AppColors.textWhite,
-            ),
-            onPressed: () {
-              setState(() {
-                _operators.removeWhere((item) => item.id == op.id);
-              });
-              Navigator.pop(ctx);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  backgroundColor: AppColors.statusCritical,
-                  content: Text('Deleted "${op.fullName}"'),
-                ),
-              );
-            },
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
+      title: 'Delete Equipment',
+      message:
+          'Remove equipment "${eq.equipmentName}" (${eq.deviceId}) from the system?',
+      onConfirm: () {
+        setState(() {
+          _equipments.removeWhere((item) => item.id == eq.id);
+        });
+        AppFeedback.showSnackBar(
+          context,
+          'Deleted "${eq.equipmentName}"',
+          backgroundColor: AppColors.statusCritical,
+        );
+      },
     );
   }
 
@@ -202,14 +248,14 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final filtered = _filteredOperators;
+    final filtered = _filteredEquipments;
     final start = (_currentPage * _itemsPerPage).clamp(0, filtered.length);
     final end = (start + _itemsPerPage).clamp(0, filtered.length);
     final pageItems = filtered.sublist(start, end);
 
     return Scaffold(
       backgroundColor: AppColors.panelBackground,
-      appBar: const MasterAppBar(title: 'Operators'),
+      appBar: const MasterAppBar(title: 'Equipments'),
       body: Column(
         children: [
           _buildSearchAndAddBar(),
@@ -222,9 +268,9 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
                   _buildEmptyState()
                 else
                   ...pageItems.map(
-                    (op) => Padding(
+                    (eq) => Padding(
                       padding: const EdgeInsets.only(bottom: 10),
-                      child: _buildOperatorCard(op),
+                      child: _buildEquipmentCard(eq),
                     ),
                   ),
                 const SizedBox(height: 6),
@@ -300,7 +346,7 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
             child: SizedBox(
               height: 40,
               child: ElevatedButton(
-                onPressed: () => _openOperatorForm(),
+                onPressed: () => _openEquipmentForm(),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.dashboardNavy,
                   foregroundColor: AppColors.textWhite,
@@ -338,7 +384,7 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
   }
 
 
-  Widget _buildOperatorCard(OperatorModel op) {
+  Widget _buildEquipmentCard(EquipmentModel eq) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -351,11 +397,14 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
         children: [
           Row(
             children: [
-              CircleAvatar(
-                radius: 20,
-                backgroundColor: AppColors.primaryNavy.withValues(alpha: 0.1),
+              Container(
+                padding: const EdgeInsets.all(9),
+                decoration: BoxDecoration(
+                  color: AppColors.primaryNavy.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(8),
+                ),
                 child: const Icon(
-                  Icons.engineering_outlined,
+                  Icons.precision_manufacturing_outlined,
                   color: AppColors.primaryNavy,
                   size: 20,
                 ),
@@ -367,16 +416,12 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
                   children: [
                     Row(
                       children: [
-                        Flexible(
-                          child: Text(
-                            op.fullName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextTheme.style(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.textPrimary,
-                            ),
+                        Text(
+                          eq.equipmentName,
+                          style: AppTextTheme.style(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.textPrimary,
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -390,7 +435,7 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
                             borderRadius: BorderRadius.circular(5),
                           ),
                           child: Text(
-                            op.employeeId,
+                            eq.deviceId,
                             style: AppTextTheme.style(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w700,
@@ -400,22 +445,38 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '${op.jobTitle} • ${op.department}',
-                      style: AppTextTheme.style(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primaryNavy,
-                      ),
+                    const SizedBox(height: 3),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.bolt_rounded,
+                          size: 13,
+                          color: eq.energyMeterConnected
+                              ? AppColors.statusNormal
+                              : AppColors.submenuCardOpen,
+                        ),
+                        const SizedBox(width: 3),
+                        Text(
+                          eq.energyMeterConnected
+                              ? 'Energy Meter Connected'
+                              : 'No Energy Meter',
+                          style: AppTextTheme.style(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: eq.energyMeterConnected
+                                ? AppColors.statusNormal
+                                : AppColors.submenuCardOpen,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
               IconButton(
-                tooltip: 'Edit Operator',
+                tooltip: 'Edit Equipment',
                 visualDensity: VisualDensity.compact,
-                onPressed: () => _openOperatorForm(existing: op),
+                onPressed: () => _openEquipmentForm(existing: eq),
                 icon: const Icon(
                   Icons.edit_square,
                   color: AppColors.accentOrange,
@@ -423,9 +484,9 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
                 ),
               ),
               IconButton(
-                tooltip: 'Delete Operator',
+                tooltip: 'Delete Equipment',
                 visualDensity: VisualDensity.compact,
-                onPressed: () => _confirmDeleteOperator(op),
+                onPressed: () => _confirmDeleteEquipment(eq),
                 icon: const Icon(
                   Icons.delete_outline_rounded,
                   color: AppColors.accentOrange,
@@ -437,46 +498,53 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
           const Divider(height: 18, color: AppColors.dividerSubtle),
           Row(
             children: [
-              Expanded(child: _buildMetaItem('Factory', op.factory)),
-              Expanded(
-                child: _buildMetaItem(
-                  'Phone',
-                  op.phone.isEmpty ? '—' : op.phone,
-                ),
+              _buildMetaItem('Factory', eq.factory),
+              _buildMetaItem('Group', eq.group),
+              _buildMetaItem('Model', eq.model.isEmpty ? '—' : eq.model),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              _buildMetaItem('Setup Mins', '${eq.setupMinutes} min'),
+              _buildMetaItem('Runtime', eq.runtime),
+              _buildMetaItem(
+                'Sort Order',
+                eq.sortOrder.isEmpty ? '—' : eq.sortOrder,
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          _buildMetaItem('Email', op.email),
         ],
       ),
     );
   }
 
   Widget _buildMetaItem(String label, String value) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: AppTextTheme.style(
-            fontSize: 10,
-            fontWeight: FontWeight.w700,
-            color: AppColors.submenuCardOpen,
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: AppTextTheme.style(
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+              color: AppColors.submenuCardOpen,
+            ),
           ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          value,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTextTheme.style(
-            fontSize: 10,
-            fontWeight: FontWeight.w700,
-            color: AppColors.submenuCardOpen,
+          const SizedBox(height: 2),
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextTheme.style(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -572,7 +640,7 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'No matching operators found',
+            'No matching equipments found',
             style: AppTextTheme.style(
               fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
@@ -585,5 +653,5 @@ class _OperatorsMasterScreenState extends State<OperatorsMasterScreen> {
 }
 
 // ============================================================================
-// ADD / EDIT OPERATOR MODAL SHEET
+// ADD / EDIT EQUIPMENT MODAL SHEET
 // ============================================================================

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../core/helpers/app_feedback.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_theme.dart';
-import 'Master Screens/master_control_screen.dart';
+import 'master_data/master_control_screen.dart';
 import 'energy_dashboard_screen.dart';
 import 'equipment_efficiency_screen.dart';
 import 'factory_dashboard_screen.dart';
@@ -36,9 +37,7 @@ class _DashboardShellState extends State<DashboardShell> {
       _visitedTabs.add(stackIndex);
     });
     if (index == 3) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Reports are not available yet.')),
-      );
+      AppFeedback.showSnackBar(context, 'Reports are not available yet.');
     }
   }
 
@@ -65,8 +64,9 @@ class _DashboardShellState extends State<DashboardShell> {
       case 'Operations':
       case 'Quality Assurance':
       case 'Resource Tracking':
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('$destination is not available yet.')),
+        AppFeedback.showSnackBar(
+          context,
+          '$destination is not available yet.',
         );
     }
   }
@@ -106,16 +106,13 @@ class _DashboardShellState extends State<DashboardShell> {
         ),
         floatingActionButton: FloatingActionButton.extended(
           onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                backgroundColor: AppColors.dashboardNavy,
-                content: Text(
-                  'Connecting to WAZEH Support...',
-                  style: AppTextTheme.style(
-                    color: AppColors.textWhite,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+            AppFeedback.showSnackBar(
+              context,
+              'Connecting to WAZEH Support...',
+              backgroundColor: AppColors.dashboardNavy,
+              textStyle: AppTextTheme.style(
+                color: AppColors.textWhite,
+                fontWeight: FontWeight.w600,
               ),
             );
           },

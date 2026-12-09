@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 
 import '../../data/datasources/job_dashboard_data_source.dart';
-import '../../domain/models/job_machine_model.dart';
-import '../widgets/core_dashboard_app_bar.dart';
+import '../../domain/entities/job_machine_model.dart';
+import '../widgets/shared_widgets/core_dashboard_app_bar.dart';
 import '../widgets/job_dashboard_widgets.dart';
-import '../widgets/sub_tab_bottom_sheet_selector.dart';
+import '../widgets/shared_widgets/sub_tab_bottom_sheet_selector.dart';
 
 class JobDashboardScreen extends StatefulWidget {
   const JobDashboardScreen({super.key, this.onOpenDrawer});

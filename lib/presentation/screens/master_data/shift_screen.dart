@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/helpers/app_feedback.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_theme.dart';
-import '../../../domain/models/tool_model.dart';
-import '../../widgets/tool_form_sheet.dart';
-import '../../widgets/master_app_bar.dart';
+import '../../../domain/entities/shift_model.dart';
+import '../../widgets/shift_form_sheet.dart';
+import '../../widgets/shared_widgets/master_app_bar.dart';
 
-class ToolsMasterScreen extends StatefulWidget {
-  const ToolsMasterScreen({super.key});
+class ShiftsMasterScreen extends StatefulWidget {
+  const ShiftsMasterScreen({super.key});
 
-  static const routeName = '/master-data/tools';
+  static const routeName = '/master-data/shifts';
 
   @override
-  State<ToolsMasterScreen> createState() => _ToolsMasterScreenState();
+  State<ShiftsMasterScreen> createState() => _ShiftsMasterScreenState();
 }
 
-class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
+class _ShiftsMasterScreenState extends State<ShiftsMasterScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
   int _itemsPerPage = 10;
@@ -31,130 +32,77 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
     'Wazah-mobile',
   ];
 
-  final List<ToolModel> _tools = [
-    const ToolModel(
+  final List<ShiftModel> _shifts = [
+    const ShiftModel(
       id: '1',
-      toolName: 'chair_alpha',
+      name: 'Morning Shift',
       factory: 'Wazah',
-      description: 'Quality A Chair manufacturing',
-      toolWeightKg: 1.45,
-      toolCavity: 4,
-      measurementUnit: 'kg',
-      costedUnitTime: 18.5,
-      location: 'Bay 1 - Mold Rack A',
-      customer: 'Apex Seating',
-      runnerWeight: 0.12,
-      toolShots: 42150,
-      toolLifetimeMaxShots: 500000,
-      manufacturingDate: '2025-04-12',
+      beginTime: '06:00 AM',
+      endTime: '02:00 PM',
+      days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+      comments: 'Primary day production shift',
     ),
-    const ToolModel(
+    const ShiftModel(
       id: '2',
-      toolName: 'mouse_alpha',
+      name: 'Evening Shift',
       factory: 'Wazah',
-      description: 'Quality A Mouse manufacturing',
-      toolWeightKg: 0.32,
-      toolCavity: 8,
-      measurementUnit: 'kg',
-      costedUnitTime: 11.2,
-      location: 'Bay 2 - Mold Rack C',
-      customer: 'Kinetix Peripherals',
-      runnerWeight: 0.05,
-      toolShots: 118900,
-      toolLifetimeMaxShots: 1000000,
-      manufacturingDate: '2024-11-03',
+      beginTime: '02:00 PM',
+      endTime: '10:00 PM',
+      days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+      comments: 'Afternoon molding & assembly',
     ),
-    const ToolModel(
+    const ShiftModel(
       id: '3',
-      toolName: 'switch',
-      factory: 'Wazah',
-      description: '',
-      toolWeightKg: 0.18,
-      toolCavity: 16,
-      measurementUnit: 'kg',
-      costedUnitTime: 8.0,
-      toolShots: 64200,
-      toolLifetimeMaxShots: 750000,
-    ),
-    const ToolModel(
-      id: '4',
-      toolName: 'AC_panel',
-      factory: 'Wazah',
-      description: 'Ac panel',
-      toolWeightKg: 2.10,
-      toolCavity: 2,
-      measurementUnit: 'Kg',
-      costedUnitTime: 24.0,
-      toolShots: 19400,
-      toolLifetimeMaxShots: 300000,
-    ),
-    const ToolModel(
-      id: '5',
-      toolName: 'mou11',
-      factory: '123',
-      description: 'Example',
-      toolWeightKg: 0.45,
-      toolCavity: 4,
-      measurementUnit: 'parts',
-      costedUnitTime: 14.0,
-    ),
-    const ToolModel(
-      id: '6',
-      toolName: '1122',
-      factory: '123',
-      description: 'Example',
-      toolWeightKg: 1.20,
-      toolCavity: 2,
-      measurementUnit: 'Meter',
-      costedUnitTime: 16.5,
+      name: 'Night Shift',
+      factory: 'Wazah_pakistan',
+      beginTime: '10:00 PM',
+      endTime: '06:00 AM',
+      days: ['Mo', 'Tu', 'We', 'Th', 'Fr'],
+      comments: 'Overnight automated batch run',
     ),
   ];
 
-  List<ToolModel> get _filteredTools {
-    if (_searchQuery.trim().isEmpty) return _tools;
+  List<ShiftModel> get _filteredShifts {
+    if (_searchQuery.trim().isEmpty) return _shifts;
     final q = _searchQuery.toLowerCase();
-    return _tools
+    return _shifts
         .where(
-          (t) =>
-              t.toolName.toLowerCase().contains(q) ||
-              t.factory.toLowerCase().contains(q) ||
-              t.description.toLowerCase().contains(q) ||
-              t.customer.toLowerCase().contains(q),
+          (s) =>
+              s.name.toLowerCase().contains(q) ||
+              s.factory.toLowerCase().contains(q) ||
+              s.days.any((d) => d.toLowerCase().contains(q)),
         )
         .toList();
   }
 
-  void _openToolForm({ToolModel? existing}) {
+  void _openShiftForm({ShiftModel? existing}) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useRootNavigator: true,
       backgroundColor: AppColors.transparent,
-      builder: (ctx) => ToolFormSheet(
-        existingTool: existing,
+      builder: (ctx) => ShiftFormSheet(
+        existingShift: existing,
         factories: _factories,
         onSave: (saved) {
           setState(() {
             if (existing != null) {
-              final idx = _tools.indexWhere((item) => item.id == existing.id);
-              if (idx != -1) _tools[idx] = saved;
+              final idx = _shifts.indexWhere((item) => item.id == existing.id);
+              if (idx != -1) _shifts[idx] = saved;
             } else {
-              _tools.add(saved);
+              _shifts.add(saved);
             }
           });
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: AppColors.dashboardNavy,
-              content: Text(
-                existing != null
-                    ? 'Updated tool "${saved.toolName}"'
-                    : 'Added tool "${saved.toolName}"',
-                style: AppTextTheme.style(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textWhite,
-                ),
-              ),
+          AppFeedback.showSnackBar(
+            context,
+            existing != null
+                ? 'Updated shift "${saved.name}"'
+                : 'Added shift "${saved.name}"',
+            backgroundColor: AppColors.dashboardNavy,
+            textStyle: AppTextTheme.style(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textWhite,
             ),
           );
         },
@@ -162,54 +110,21 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
     );
   }
 
-  void _confirmDeleteTool(ToolModel tool) {
-    showDialog<void>(
+  void _confirmDeleteShift(ShiftModel shift) {
+    AppFeedback.showConfirmationDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.cardSurface,
-        title: Text(
-          'Delete Tool',
-          style: AppTextTheme.style(
-            fontWeight: FontWeight.w800,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        content: Text(
-          'Are you sure you want to delete tool "${tool.toolName}"?',
-          style: AppTextTheme.style(
-            fontSize: 13,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(
-              'Cancel',
-              style: AppTextTheme.style(color: AppColors.textPrimary),
-            ),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.accentOrange,
-              foregroundColor: AppColors.textWhite,
-            ),
-            onPressed: () {
-              setState(() {
-                _tools.removeWhere((item) => item.id == tool.id);
-              });
-              Navigator.pop(ctx);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  backgroundColor: AppColors.statusCritical,
-                  content: Text('Deleted "${tool.toolName}"'),
-                ),
-              );
-            },
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
+      title: 'Delete Shift',
+      message: 'Are you sure you want to delete "${shift.name}" (${shift.factory})?',
+      onConfirm: () {
+        setState(() {
+          _shifts.removeWhere((item) => item.id == shift.id);
+        });
+        AppFeedback.showSnackBar(
+          context,
+          'Deleted "${shift.name}"',
+          backgroundColor: AppColors.statusCritical,
+        );
+      },
     );
   }
 
@@ -221,14 +136,14 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final filtered = _filteredTools;
+    final filtered = _filteredShifts;
     final start = (_currentPage * _itemsPerPage).clamp(0, filtered.length);
     final end = (start + _itemsPerPage).clamp(0, filtered.length);
     final pageItems = filtered.sublist(start, end);
 
     return Scaffold(
       backgroundColor: AppColors.panelBackground,
-      appBar: const MasterAppBar(title: 'Tools'),
+      appBar: const MasterAppBar(title: 'Shifts'),
       body: Column(
         children: [
           _buildSearchAndAddBar(),
@@ -238,12 +153,12 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
               children: [
                 const SizedBox(height: 10),
                 if (pageItems.isEmpty)
-                  _buildEmptyState()
+                  _buildEmptyState('No shifts configured yet')
                 else
                   ...pageItems.map(
-                    (tool) => Padding(
+                    (shift) => Padding(
                       padding: const EdgeInsets.only(bottom: 10),
-                      child: _buildToolCard(tool),
+                      child: _buildShiftCard(shift),
                     ),
                   ),
                 const SizedBox(height: 6),
@@ -319,7 +234,7 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
             child: SizedBox(
               height: 40,
               child: ElevatedButton(
-                onPressed: () => _openToolForm(),
+                onPressed: () => _openShiftForm(),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.dashboardNavy,
                   foregroundColor: AppColors.textWhite,
@@ -356,7 +271,10 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
     );
   }
 
-  Widget _buildToolCard(ToolModel tool) {
+
+  Widget _buildShiftCard(ShiftModel shift) {
+    const allDays = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -376,7 +294,7 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
-                  Icons.build_outlined,
+                  Icons.schedule_rounded,
                   color: AppColors.primaryNavy,
                   size: 20,
                 ),
@@ -387,35 +305,27 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      tool.toolName,
+                      shift.name,
                       style: AppTextTheme.style(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 11.5,
                         color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      tool.description.isEmpty
-                          ? 'No description provided'
-                          : tool.description,
+                      'Factory: ${shift.factory}',
                       style: AppTextTheme.style(
-                        color: tool.description.isEmpty
-                            ? AppColors.submenuCardOpen
-                            : AppColors.textPrimary,
-                        fontSize: 12,
-                        fontStyle: tool.description.isEmpty
-                            ? FontStyle.italic
-                            : FontStyle.normal,
+                        fontSize: 11.5,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ],
                 ),
               ),
               IconButton(
-                tooltip: 'Edit Tool',
+                tooltip: 'Edit Shift',
                 visualDensity: VisualDensity.compact,
-                onPressed: () => _openToolForm(existing: tool),
+                onPressed: () => _openShiftForm(existing: shift),
                 icon: const Icon(
                   Icons.edit_square,
                   color: AppColors.accentOrange,
@@ -423,9 +333,9 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
                 ),
               ),
               IconButton(
-                tooltip: 'Delete Tool',
+                tooltip: 'Delete Shift',
                 visualDensity: VisualDensity.compact,
-                onPressed: () => _confirmDeleteTool(tool),
+                onPressed: () => _confirmDeleteShift(shift),
                 icon: const Icon(
                   Icons.delete_outline_rounded,
                   color: AppColors.accentOrange,
@@ -437,55 +347,83 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
           const Divider(height: 18, color: AppColors.dividerSubtle),
           Row(
             children: [
-              _buildMetaItem('Factory', tool.factory),
-              _buildMetaItem('Cavity', '${tool.toolCavity}'),
-              _buildMetaItem('Weight (Kg)', '${tool.toolWeightKg}'),
+              Expanded(child: _buildMetaItem('Begin Time', shift.beginTime)),
+              Expanded(child: _buildMetaItem('End Time', shift.endTime)),
             ],
           ),
           const SizedBox(height: 10),
-          Row(
-            children: [
-              _buildMetaItem('Costed Unit Time', '${tool.costedUnitTime}s'),
-              _buildMetaItem('Unit', tool.measurementUnit),
-              _buildMetaItem(
-                'Shots',
-                tool.toolLifetimeMaxShots > 0
-                    ? '${tool.toolShots}/${tool.toolLifetimeMaxShots}'
-                    : '${tool.toolShots}',
-              ),
-            ],
+          Text(
+            'Active Days',
+            style: AppTextTheme.style(
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+              color: AppColors.submenuCardOpen,
+            ),
           ),
+          const SizedBox(height: 5),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: allDays.map((day) {
+              final active = shift.days.contains(day);
+              return Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                decoration: BoxDecoration(
+                  color: active
+                      ? AppColors.statusNormal
+                      : AppColors.panelBackground,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  day,
+                  style: AppTextTheme.style(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    color: active
+                        ? AppColors.textWhite
+                        : AppColors.submenuCardOpen,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          if (shift.comments.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              shift.comments,
+              style: AppTextTheme.style(
+                fontSize: 11.5,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ],
         ],
       ),
     );
   }
 
   Widget _buildMetaItem(String label, String value) {
-    return Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: AppTextTheme.style(
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
-              color: AppColors.submenuCardOpen,
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: AppTextTheme.style(
+            fontSize: 13,
+            fontWeight: FontWeight.w800,
+            color: AppColors.textPrimary,
           ),
-          const SizedBox(height: 2),
-          Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextTheme.style(
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
-              color: AppColors.submenuCardOpen,
-            ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          value,
+          style: AppTextTheme.style(
+            fontSize: 13,
+            fontWeight: FontWeight.w800,
+            color: AppColors.textPrimary,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -515,8 +453,8 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
                 isDense: true,
                 underline: const SizedBox.shrink(),
                 style: AppTextTheme.style(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
                   color: AppColors.textPrimary,
                 ),
                 items: [5, 10, 20]
@@ -538,8 +476,7 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
               Text(
                 total == 0 ? '0 of 0' : '${start + 1} - $end of $total',
                 style: AppTextTheme.style(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -564,7 +501,7 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(String msg) {
     return Container(
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
@@ -575,13 +512,13 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
       child: Column(
         children: [
           const Icon(
-            Icons.search_off_rounded,
+            Icons.event_busy_rounded,
             size: 36,
             color: AppColors.submenuCardOpen,
           ),
           const SizedBox(height: 8),
           Text(
-            'No matching tools found',
+            msg,
             style: AppTextTheme.style(
               fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
@@ -593,6 +530,7 @@ class _ToolsMasterScreenState extends State<ToolsMasterScreen> {
   }
 }
 
+
 // ============================================================================
-// ADD / EDIT TOOL MODAL SHEET
+// ADD / EDIT SHIFT MODAL SHEET
 // ============================================================================

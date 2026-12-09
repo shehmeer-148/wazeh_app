@@ -4,11 +4,11 @@ import '../../core/theme/app_colors.dart';
 
 import '../../core/theme/app_text_theme.dart';
 import '../../data/datasources/equipment_efficiency_data_source.dart';
-import '../../domain/models/machine_status_model.dart';
-import '../providers/equipment_efficiency_provider.dart';
-import '../widgets/core_dashboard_app_bar.dart';
+import '../../domain/entities/machine_status_model.dart';
+import '../provider/equipment_efficiency_provider.dart';
+import '../widgets/shared_widgets/core_dashboard_app_bar.dart';
 import '../widgets/equipment_efficiency_widgets.dart';
-import '../widgets/sub_tab_bottom_sheet_selector.dart';
+import '../widgets/shared_widgets/sub_tab_bottom_sheet_selector.dart';
 
 class EquipmentEfficiencyScreen extends StatefulWidget {
   const EquipmentEfficiencyScreen({super.key, this.onOpenDrawer});
